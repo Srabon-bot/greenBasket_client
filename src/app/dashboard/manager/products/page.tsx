@@ -13,9 +13,11 @@ export default async function ManagerProductsPage({ searchParams }: { searchPara
   const one = (key: string) => (typeof params[key] === "string" ? (params[key] as string) : undefined);
   const page = Math.max(1, Number(one("page")) || 1);
   const search = one("search");
+  const status = one("status") ?? "active";
 
   const query = new URLSearchParams({ page: String(page) });
   if (search) query.set("search", search);
+  if (status && status !== "all") query.set("status", status);
   const result = await serverGet<ProductPage>(`/manager/products?${query}`);
 
   return (
@@ -28,7 +30,13 @@ export default async function ManagerProductsPage({ searchParams }: { searchPara
       <form className="filter-search" method="get" role="search">
         <label className="sr-only" htmlFor="mgr-product-search">Search my products</label>
         <input id="mgr-product-search" name="search" type="search" defaultValue={search ?? ""} placeholder="Search your products…" />
+        <select name="status" defaultValue={status} aria-label="Filter by status">
+          <option value="active">Active</option>
+          <option value="archived">Archived</option>
+          <option value="all">All</option>
+        </select>
         <button type="submit" className="btn btn-line">Search</button>
+        {search || status !== "active" ? <Link href="/dashboard/manager/products" className="auth-link">Clear</Link> : null}
       </form>
 
       {!result.ok ? (
@@ -77,11 +85,11 @@ export default async function ManagerProductsPage({ searchParams }: { searchPara
           {result.data.totalPages > 1 ? (
             <nav className="pagination" aria-label="Product pages">
               {page > 1 ? (
-                <Link className="page-btn" rel="prev" href={`/dashboard/manager/products?${new URLSearchParams({ ...(search ? { search } : {}), page: String(page - 1) })}`}>← Prev</Link>
+                <Link className="page-btn" rel="prev" href={`/dashboard/manager/products?${new URLSearchParams({ ...(search ? { search } : {}), ...(status !== "active" ? { status } : {}), page: String(page - 1) })}`}>← Prev</Link>
               ) : null}
               <span className="page-btn on" aria-current="page">{page} / {result.data.totalPages}</span>
               {page < result.data.totalPages ? (
-                <Link className="page-btn" rel="next" href={`/dashboard/manager/products?${new URLSearchParams({ ...(search ? { search } : {}), page: String(page + 1) })}`}>Next →</Link>
+                <Link className="page-btn" rel="next" href={`/dashboard/manager/products?${new URLSearchParams({ ...(search ? { search } : {}), ...(status !== "active" ? { status } : {}), page: String(page + 1) })}`}>Next →</Link>
               ) : null}
             </nav>
           ) : null}
