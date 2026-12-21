@@ -111,6 +111,12 @@ function buildAuth() {
         hash: passwordHash,
         verify: verifyPassword,
       },
+      // No mail provider is connected yet, so the reset link is written to
+      // the server log instead of being sent. The full flow (request →
+      // token → new password) works; swap this for a provider later.
+      sendResetPassword: async ({ user, url }) => {
+        console.log(`[auth] Password reset link for ${user.email}: ${url}`);
+      },
     },
     user: {
       additionalFields: {
