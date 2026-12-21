@@ -109,7 +109,23 @@ nav.main a:hover { background: var(--surface-2); }
 .avatar {
   width: 38px; height: 38px; border-radius: 50%; background: var(--info); color: var(--on-info);
   display: grid; place-items: center; font-weight: 700; border: 2px solid var(--ink-edge); flex: none;
+  cursor: pointer; list-style: none;
 }
+.avatar::-webkit-details-marker { display: none; }
+.profile-menu { position: relative; }
+.profile-pop {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 40;
+  min-width: 210px; display: grid; gap: 2px; padding: 8px;
+  background: var(--surface); border: 1.5px solid var(--line-input);
+  border-radius: 11px; box-shadow: 4px 4px 0 var(--accent-bright);
+}
+.profile-pop a, .profile-pop button {
+  text-align: left; padding: 8px 10px; border-radius: 7px; font: inherit;
+  color: var(--text); background: none; border: 0; cursor: pointer;
+}
+.profile-pop a:hover, .profile-pop button:hover { background: var(--surface-2, var(--bg)); }
+.profile-id { display: grid; gap: 1px; margin: 0 0 4px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.profile-id span { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
 
 /* ---------- footer ---------- */
 footer.site-footer { margin-top: 44px; padding-bottom: 90px; }
