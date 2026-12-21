@@ -344,3 +344,9 @@ main.page { padding-bottom: 20px; }
   .product-detail { grid-template-columns: 1fr; }
   .filter-search { flex-direction: column; }
 }
+
+/* ---------- home sections ---------- */
+.home-section { margin-top: 34px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.section-head h2 { font-size: 27px; }
+.home-section .panel h3 { font-size: 19px; }

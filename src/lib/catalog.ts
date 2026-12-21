@@ -98,6 +98,21 @@ export async function fetchProducts(
   }
 }
 
+/** Featured groceries for the home page; [] when the API is unavailable. */
+export async function fetchFeatured(limit = 8): Promise<Product[]> {
+  try {
+    const res = await fetch(`${serverApiUrl()}/api/products/featured?limit=${limit}`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(8_000),
+    });
+    if (!res.ok) return [];
+    const data = (await res.json()) as { items?: Product[] };
+    return Array.isArray(data.items) ? data.items : [];
+  } catch {
+    return [];
+  }
+}
+
 /** Product detail by slug or id; null when it does not exist (or is inactive). */
 export async function fetchProduct(slugOrId: string): Promise<Product | null> {
   try {
