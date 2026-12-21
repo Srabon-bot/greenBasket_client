@@ -39,8 +39,9 @@ pattern assets in `public/pattern/`.
 - [x] Guards: cookie-level `proxy.ts` on `/dashboard`, `/cart`, `/checkout`
       + server-authoritative session check on the dashboard page
 - [x] Google OAuth provider configured (button on login and register)
-- [x] Reset email: the flow works end-to-end; the link is written to the
-      server log until a mail provider is connected
+- [x] Reset email: delivered through Resend when `RESEND_API_KEY` is set
+      (otherwise the link is written to the server log). The full flow
+      request → email → new password works end-to-end
 - [ ] Next slices: catalogue, cart, checkout, role dashboards
 
 Demo accounts (roles are DB rows; the API re-checks them on every request):
