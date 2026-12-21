@@ -42,7 +42,11 @@ pattern assets in `public/pattern/`.
 - [x] Reset email: delivered through Resend when `RESEND_API_KEY` is set
       (otherwise the link is written to the server log). The full flow
       request → email → new password works end-to-end
-- [ ] Next slices: catalogue, cart, checkout, role dashboards
+- [x] Shop slice: `/shop` grid with URL-driven search, filters (category,
+      store, price, stock, rating), sort and pagination; empty state with
+      clear-filters; skeleton and API-down error states; `/shop/[slugOrId]`
+      product detail with store panel
+- [ ] Next slices: cart, checkout, role dashboards
 
 Demo accounts (roles are DB rows; the API re-checks them on every request):
 `admin@greenbasket.app` (admin), `manager@greenbasket.app` (manager of the

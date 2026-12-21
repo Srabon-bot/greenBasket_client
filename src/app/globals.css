@@ -227,7 +227,8 @@ main.page { padding-bottom: 20px; }
 }
 
 @media (max-width: 920px) {
-  nav.main { display: none; }
+  nav.main { order: 3; width: 100%; margin-inline-start: 0; flex-wrap: wrap; gap: 2px; }
+  nav.main a, nav.main button { padding: 7px 10px; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
   .signboard { padding: 28px 20px 64px; }
 }
