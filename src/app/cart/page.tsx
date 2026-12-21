@@ -126,11 +126,12 @@ export default async function CartPage() {
           <CouponForm appliedCode={cart.couponCode} />
 
           <div className="summary-actions">
-            <Link href="/shop" className="btn btn-solid">Add more items</Link>
+            <Link href="/checkout" className="btn btn-solid">Proceed to checkout</Link>
+            <Link href="/shop" className="btn btn-line">Add more items</Link>
             <ClearCartButton />
           </div>
           <p className="muted" style={{ margin: "10px 0 0", fontSize: 13 }}>
-            Checkout (address, COD or online payment) arrives in the next slice.
+            Cash on delivery today; card, bKash and Nagad arrive with the payment slice.
           </p>
         </aside>
       </div>
