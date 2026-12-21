@@ -46,7 +46,11 @@ pattern assets in `public/pattern/`.
       store, price, stock, rating), sort and pagination; empty state with
       clear-filters; skeleton and API-down error states; `/shop/[slugOrId]`
       product detail with store panel
-- [ ] Next slices: cart, checkout, role dashboards
+- [x] Cart slice: `/cart` grouped by store with per-line totals, quantity
+      +/−, remove, clear, coupon apply/remove, stock clamping warnings and
+      price-change notes; add-to-cart on shop cards and product detail;
+      live navbar count; guarded for signed-in users
+- [ ] Next slices: checkout, orders, role dashboards
 
 Demo accounts (roles are DB rows; the API re-checks them on every request):
 `admin@greenbasket.app` (admin), `manager@greenbasket.app` (manager of the
