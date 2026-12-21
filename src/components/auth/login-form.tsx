@@ -2,14 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { signIn } from "@/lib/auth-client";
 import { safeNextPath } from "@/lib/next-path";
 import { GoogleButton } from "./google-button";
 
 export function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const nextUrl = safeNextPath(searchParams.get("next"));
   const [loading, setLoading] = useState(false);
@@ -33,9 +32,9 @@ export function LoginForm() {
         return;
       }
       toast.success("Welcome back!");
-      // Intended route first (e.g. a product page), else the dashboard.
-      router.push(nextUrl || "/dashboard");
-      router.refresh();
+      // Full navigation, not router.push: the server guard must see the new
+      // session cookie, which a client-side transition can race.
+      window.location.assign(nextUrl || "/dashboard");
     } catch (error) {
       toast.error("Sign in error", {
         description: error instanceof Error ? error.message : "Something went wrong.",
