@@ -1,4 +1,4 @@
-import { authClient } from "./auth-client";
+import { apiBase, clientAccessToken } from "./client-api";
 import type { CartView } from "./cart-types";
 
 /**
@@ -7,22 +7,11 @@ import type { CartView } from "./cart-types";
  */
 export const CART_UPDATED_EVENT = "cart:updated";
 
-function apiBase(): string {
-  return (
-    process.env.NEXT_PUBLIC_API_URL || "https://greenbasket-server-rho.vercel.app"
-  ).replace(/\/$/, "");
-}
-
-async function accessToken(): Promise<string | null> {
-  const result = await authClient.token();
-  return result.data?.token ?? null;
-}
-
 async function cartRequest(
   path: string,
   init: RequestInit = {},
 ): Promise<CartView> {
-  const token = await accessToken();
+  const token = await clientAccessToken();
   if (!token) throw new Error("Please sign in to use your cart.");
 
   const response = await fetch(`${apiBase()}/api${path}`, {
@@ -75,7 +64,7 @@ export function applyCoupon(couponCode?: string): Promise<CartView> {
 
 /** Read-only fetch for the navbar badge. */
 export async function fetchCartCount(): Promise<number> {
-  const token = await accessToken();
+  const token = await clientAccessToken();
   if (!token) return 0;
   try {
     const response = await fetch(`${apiBase()}/api/cart`, {
