@@ -24,19 +24,29 @@ at receipt/footer edges, single medallions in empty states — nothing on
 cards, dashboards, or behind text. Tokens live in `src/app/globals.css`;
 pattern assets in `public/pattern/`.
 
-## Status — Step 1 skeleton (deployed)
+## Status
 
 - [x] Next.js + Better Auth scaffold (Mongo adapter, JWT plugin with
       issuer/audience = this origin, brief password rules in the hash hook)
 - [x] Navbar/footer shell (pre/post-login states), theme toggle persisted
-- [x] Placeholder home proving client → production API health, with
-      skeleton loaders and a themed 404
+- [x] Home proving client → production API health, skeleton loaders, themed 404
 - [x] Origin parity: `BETTER_AUTH_URL` here = `CLIENT_URL` on the API
       server; CORS verified from this origin; `/api/auth/jwks` responds 200
-- [ ] **Pending env:** `BETTER_AUTH_DB_URL` (Atlas URI) must be set in
-      Vercel `production` to activate accounts — auth routes currently
-      answer degraded (no sign-in). Rotate the Atlas password first, then
-      set it on both projects. Next slices: auth forms, catalogue, cart…
+- [x] Auth slice: `/login` (email + password, forgot link, Google),
+      `/register` (name, email, photo URL, live password checklist, role
+      Normal User / Store Manager → back to Login), `/forgot-password`,
+      `/reset-password`; Sonner toasts; safe `?next=` redirect
+- [x] Guards: cookie-level `proxy.ts` on `/dashboard`, `/cart`, `/checkout`
+      + server-authoritative session check on the dashboard page
+- [x] Google OAuth provider configured (button on login and register)
+- [x] Reset email: the flow works end-to-end; the link is written to the
+      server log until a mail provider is connected
+- [ ] Next slices: catalogue, cart, checkout, role dashboards
+
+Demo accounts (roles are DB rows; the API re-checks them on every request):
+`admin@greenbasket.app` (admin), `manager@greenbasket.app` (manager of the
+seeded store), `customer@greenbasket.app` (customer). Passwords are shared
+with the submission, not committed to git.
 
 ## npm packages used
 
