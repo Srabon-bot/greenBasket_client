@@ -1,0 +1,92 @@
+import Link from "next/link";
+import { requireRole } from "@/lib/roles";
+import { serverGet } from "@/lib/server-request";
+import type { ProductPage } from "@/lib/catalog";
+import { ApiError } from "@/components/dashboard/DashShell";
+import { DeleteProductButton } from "@/components/dashboard/DeleteProductButton";
+
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+export default async function ManagerProductsPage({ searchParams }: { searchParams: SearchParams }) {
+  await requireRole("manager", "/dashboard/manager/products");
+  const params = await searchParams;
+  const one = (key: string) => (typeof params[key] === "string" ? (params[key] as string) : undefined);
+  const page = Math.max(1, Number(one("page")) || 1);
+  const search = one("search");
+
+  const query = new URLSearchParams({ page: String(page) });
+  if (search) query.set("search", search);
+  const result = await serverGet<ProductPage>(`/manager/products?${query}`);
+
+  return (
+    <div className="dash-stack">
+      <div className="section-head">
+        <h2>My products</h2>
+        <Link href="/dashboard/manager/products/new" className="btn btn-solid">+ Add product</Link>
+      </div>
+
+      <form className="filter-search" method="get" role="search">
+        <label className="sr-only" htmlFor="mgr-product-search">Search my products</label>
+        <input id="mgr-product-search" name="search" type="search" defaultValue={search ?? ""} placeholder="Search your products…" />
+        <button type="submit" className="btn btn-line">Search</button>
+      </form>
+
+      {!result.ok ? (
+        <ApiError message={result.error} retryHref="/dashboard/manager/products" />
+      ) : result.data.items.length === 0 ? (
+        <div className="empty-inline">
+          {search ? `No products match "${search}".` : "No products yet. Add your first product."}{" "}
+          {search ? <Link href="/dashboard/manager/products">Clear search</Link> : null}
+        </div>
+      ) : (
+        <>
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody>
+                {result.data.items.map((product) => (
+                  <tr key={product.id}>
+                    <td>
+                      <b>{product.name}</b>
+                      <span className="muted block small">{product.unit}</span>
+                    </td>
+                    <td>{product.categoryName}</td>
+                    <td>
+                      ৳{product.finalPrice}
+                      {product.discountPrice != null ? <s className="muted block small">৳{product.price}</s> : null}
+                    </td>
+                    <td>
+                      {product.stock}
+                      {product.stock <= 0 ? <span className="chip status-cancelled block">out</span> : product.stock <= product.lowStockAt ? <span className="chip status-pending block">low</span> : null}
+                    </td>
+                    <td><span className="chip">{product.status}</span></td>
+                    <td>
+                      <div className="row-actions">
+                        <Link href={`/dashboard/manager/products/${product.id}`} className="auth-link">Edit</Link>
+                        <DeleteProductButton productId={product.id} name={product.name} />
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {result.data.totalPages > 1 ? (
+            <nav className="pagination" aria-label="Product pages">
+              {page > 1 ? (
+                <Link className="page-btn" rel="prev" href={`/dashboard/manager/products?${new URLSearchParams({ ...(search ? { search } : {}), page: String(page - 1) })}`}>← Prev</Link>
+              ) : null}
+              <span className="page-btn on" aria-current="page">{page} / {result.data.totalPages}</span>
+              {page < result.data.totalPages ? (
+                <Link className="page-btn" rel="next" href={`/dashboard/manager/products?${new URLSearchParams({ ...(search ? { search } : {}), page: String(page + 1) })}`}>Next →</Link>
+              ) : null}
+            </nav>
+          ) : null}
+        </>
+      )}
+    </div>
+  );
+}
