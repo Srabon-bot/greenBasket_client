@@ -50,7 +50,11 @@ pattern assets in `public/pattern/`.
       +/−, remove, clear, coupon apply/remove, stock clamping warnings and
       price-change notes; add-to-cart on shop cards and product detail;
       live navbar count; guarded for signed-in users
-- [ ] Next slices: checkout, orders, role dashboards
+- [x] Checkout slice: address form with inline validation, COD payment
+      (online payment disabled until S6), coupon, order placement with frozen
+      totals and cart clear; `/orders` list and `/orders/[id]` detail with
+      items, delivery, payment and status history
+- [ ] Next slices: online payment, role dashboards
 
 Demo accounts (roles are DB rows; the API re-checks them on every request):
 `admin@greenbasket.app` (admin), `manager@greenbasket.app` (manager of the
