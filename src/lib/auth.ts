@@ -4,6 +4,7 @@ import { APIError } from "@better-auth/core/error";
 import { jwt } from "better-auth/plugins";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { sendPasswordResetEmail } from "./email";
 
 const MIN_PASSWORD_LENGTH = 6;
 const MAX_PASSWORD_LENGTH = 128;
@@ -111,11 +112,11 @@ function buildAuth() {
         hash: passwordHash,
         verify: verifyPassword,
       },
-      // No mail provider is connected yet, so the reset link is written to
-      // the server log instead of being sent. The full flow (request →
-      // token → new password) works; swap this for a provider later.
+      // Delivered through Resend when RESEND_API_KEY is set; otherwise the
+      // link is logged so the flow stays testable. Fire-and-forget keeps the
+      // response time the same whether or not the account exists.
       sendResetPassword: async ({ user, url }) => {
-        console.log(`[auth] Password reset link for ${user.email}: ${url}`);
+        void sendPasswordResetEmail({ to: user.email, url, name: user.name });
       },
     },
     user: {
