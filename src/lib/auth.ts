@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { hashPassword, verifyPassword } from "better-auth/crypto";
 import { APIError } from "@better-auth/core/error";
 import { jwt } from "better-auth/plugins";
+import { after } from "next/server";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { sendPasswordResetEmail } from "./email";
@@ -113,10 +114,16 @@ function buildAuth() {
         verify: verifyPassword,
       },
       // Delivered through Resend when RESEND_API_KEY is set; otherwise the
-      // link is logged so the flow stays testable. Fire-and-forget keeps the
-      // response time the same whether or not the account exists.
+      // link is logged so the flow stays testable. after() keeps the send
+      // alive past the response on serverless without delaying the reply
+      // (same response time whether or not the account exists).
       sendResetPassword: async ({ user, url }) => {
-        void sendPasswordResetEmail({ to: user.email, url, name: user.name });
+        const send = () => sendPasswordResetEmail({ to: user.email, url, name: user.name });
+        try {
+          after(send);
+        } catch {
+          await send();
+        }
       },
     },
     user: {
