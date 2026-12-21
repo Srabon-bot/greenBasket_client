@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { fetchProduct, fetchStore } from "@/lib/catalog";
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
 
 type Params = Promise<{ slugOrId: string }>;
 
@@ -76,13 +77,11 @@ export default async function ProductPage({ params }: { params: Params }) {
           ) : null}
 
           <div className="detail-actions">
-            <button type="button" className="btn btn-solid" disabled title="Adding to cart arrives with the cart slice">
-              Add to cart
-            </button>
+            <AddToCartButton productId={product.id} stock={product.stock} />
             <Link href="/shop" className="btn btn-line">Keep shopping</Link>
           </div>
           <p className="muted" style={{ fontSize: 13, margin: "8px 0 0" }}>
-            Cart and checkout arrive in the next slices.
+            Checkout arrives in the next slice.
           </p>
         </div>
       </div>

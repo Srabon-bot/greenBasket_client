@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ShoppingBasket } from "lucide-react";
 import { signOut, useSession } from "@/lib/auth-client";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { CartCount } from "@/components/cart/CartCount";
 
 /**
  * Brief navbar contract:
@@ -60,7 +61,7 @@ export function Navbar() {
           <ThemeToggle />
           <Link className="icon-btn" href="/cart" aria-label="Cart">
             <ShoppingBasket size={18} aria-hidden />
-            Cart <span className="cart-count" aria-label="0 items">0</span>
+            Cart <CartCount />
           </Link>
           {user ? (
             <details className="profile-menu">
