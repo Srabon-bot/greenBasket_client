@@ -1,0 +1,173 @@
+/* GreenBasket design system — Bazar Raat (Purpose Map v2)
+   Night market is the default on :root. Morning market overrides under
+   [data-theme="light"]. Components use semantic roles only.
+   All text pairs measured to WCAG AA (see design-lab/contrast-notes.md). */
+:root {
+  --bg: #15182b;
+  --surface: #1e2240;
+  --surface-2: #262c52;
+  --text: #f4ecd8;
+  --muted: #a9a3c7;
+  --line: #333a63;
+  --line-input: #646c9c;
+  --primary: #ffb81c;
+  --primary-hover: #e8a30e;
+  --on-primary: #15182b;
+  --accent: #be185d;
+  --accent-bright: #e8336d;
+  --accent-text: #f2639b;
+  --info: #1fb5a5;
+  --on-info: #15182b;
+  --success-text: #35d99a;
+  --success-bg: #123324;
+  --danger-text: #ff6b4a;
+  --danger-bg: #3a1713;
+  --ink-edge: #0b0d1e;
+  --stamp: 3px 3px 0 var(--accent-bright);
+  --mach-img: url("/pattern/mach-par-night.svg");
+  --stitch-img: url("/pattern/stitch-line-night.svg");
+  --radius: 10px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+[data-theme="light"] {
+  --bg: #f1e6cb;
+  --surface: #fbf6e9;
+  --surface-2: #f7edd3;
+  --text: #2b2118;
+  --muted: #665b45;
+  --line: #d8c69c;
+  --line-input: #8a6d3b;
+  --accent-text: #ad1457;
+  --info: #115e59;
+  --success-text: #146b3a;
+  --success-bg: #dff0e2;
+  --danger-text: #b4232a;
+  --danger-bg: #f9e3e0;
+  --ink-edge: #15182b;
+  --stamp: 3px 3px 0 #15182b;
+  --mach-img: url("/pattern/mach-par-morning.svg");
+  --stitch-img: url("/pattern/stitch-line-morning.svg");
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  font-family: var(--font-hind), "Hind Siliguri", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 16px;
+}
+h1, h2, h3, .brand-word { font-family: var(--font-baloo), "Baloo Da 2", sans-serif; line-height: 1.12; margin: 0; }
+a { color: var(--info); }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
+img { display: block; max-width: 100%; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.muted { color: var(--muted); }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; border-radius: 9px;
+  padding: 11px 18px; font-weight: 700; text-decoration: none;
+  border: 2px solid var(--ink-edge);
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background 160ms var(--ease-out);
+}
+.btn-solid { background: var(--primary); color: var(--on-primary); box-shadow: var(--stamp); }
+.btn-solid:hover { background: var(--primary-hover); }
+.btn-solid:active { transform: translate(2px, 2px) scale(0.98); box-shadow: 1px 1px 0 var(--accent-bright); }
+.btn-line { background: transparent; color: var(--text); border-color: var(--line-input); }
+.btn-line:hover { border-color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { transform: translateY(-1px); } }
+
+/* ---------- header / navbar ---------- */
+header.top { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1.5px solid var(--line); }
+.top-row { display: flex; align-items: center; gap: 18px; padding: 12px 0; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+.brand-mark {
+  width: 38px; height: 38px; border-radius: 9px; background: var(--primary);
+  border: 2px solid var(--ink-edge); display: grid; place-items: center; color: var(--on-primary); flex: none;
+}
+.brand-word { font-size: 24px; font-weight: 800; }
+.brand-word small { font-family: var(--font-hind), sans-serif; font-size: 12px; font-weight: 500; color: var(--muted); display: block; line-height: 1; }
+nav.main { display: flex; gap: 4px; margin-inline-start: auto; }
+nav.main a { color: var(--text); text-decoration: none; font-weight: 600; padding: 8px 12px; border-radius: 8px; }
+nav.main a:hover { background: var(--surface-2); }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.icon-btn {
+  display: inline-flex; align-items: center; gap: 7px; background: var(--surface);
+  border: 1.5px solid var(--line-input); color: var(--text); border-radius: 9px;
+  padding: 8px 12px; font-weight: 600; text-decoration: none;
+}
+.cart-count {
+  background: var(--accent); color: #fff; border-radius: 999px; min-width: 22px; height: 22px;
+  display: grid; place-items: center; font-size: 13px; font-weight: 700; padding: 0 6px;
+}
+.avatar {
+  width: 38px; height: 38px; border-radius: 50%; background: var(--info); color: var(--on-info);
+  display: grid; place-items: center; font-weight: 700; border: 2px solid var(--ink-edge); flex: none;
+}
+
+/* ---------- footer ---------- */
+footer.site-footer { margin-top: 44px; padding-bottom: 90px; }
+.bind-band {
+  height: 20px; margin-bottom: 26px;
+  background-image: var(--stitch-img); background-repeat: repeat-x;
+  background-size: auto 100%; background-position: center;
+}
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 24px; }
+footer.site-footer a { color: var(--muted); text-decoration: none; display: block; padding: 3px 0; }
+footer.site-footer a:hover { color: var(--text); }
+footer.site-footer h3 { font-size: 17px; margin-bottom: 9px; }
+
+/* ---------- hero signboard (pallu panel) + mach-par hem ---------- */
+.hero { padding: 28px 0 8px; }
+.signboard {
+  background: var(--surface); border: 2px solid var(--line-input); border-radius: 14px;
+  padding: 30px 32px 68px; box-shadow: 6px 6px 0 var(--accent-bright); position: relative; max-width: 640px;
+}
+.signboard::before {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 12px; height: 34px;
+  background-image: var(--mach-img); background-repeat: repeat-x; background-size: auto 100%;
+  background-position: center; border-radius: 5px; border: 1.5px solid var(--line-input); pointer-events: none;
+}
+.corner-motif { position: absolute; bottom: 4px; height: 46px; width: 46px; pointer-events: none; }
+.corner-motif.cl { left: 8px; }
+.corner-motif.cr { right: 8px; transform: scaleX(-1); }
+.sign-kicker { margin: 0 0 12px; color: var(--accent-text); font-weight: 700; font-size: 17px; }
+.signboard h1 { font-size: clamp(36px, 6vw, 52px); font-weight: 800; text-wrap: balance; }
+.signboard h1 .hl { color: var(--primary); text-decoration: underline; text-decoration-color: var(--accent-bright); text-decoration-thickness: 5px; text-underline-offset: 7px; }
+[data-theme="light"] .signboard h1 .hl { color: #8a5a00; }
+.signboard p.lead { color: var(--muted); font-size: 18px; margin: 18px 0 22px; max-width: 46ch; }
+.hero-stats { display: flex; gap: 26px; margin-top: 26px; flex-wrap: wrap; }
+.hero-stats div b { display: block; font-family: var(--font-baloo), sans-serif; font-size: 22px; }
+.hero-stats div span { color: var(--muted); font-size: 13.5px; }
+
+/* ---------- health panel + skeleton ---------- */
+.panel { background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 22px; }
+.health-ok { border-color: var(--success-text); }
+.health-ok .dot { background: var(--success-text); }
+.health-bad { border-color: var(--danger-text); }
+.health-bad .dot { background: var(--danger-text); }
+.health-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink-edge); display: inline-block; }
+.skel { border-radius: 10px; background: var(--surface-2); position: relative; overflow: hidden; }
+.skel::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, var(--surface) 50%, transparent);
+  transform: translateX(-100%); animation: shimmer 1.6s infinite;
+}
+@keyframes shimmer { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .skel::after { animation: none; } }
+
+main.page { padding-bottom: 20px; }
+.stack { display: grid; gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+
+@media (max-width: 920px) {
+  nav.main { display: none; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .signboard { padding: 28px 20px 64px; }
+}
