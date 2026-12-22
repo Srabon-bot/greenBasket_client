@@ -74,7 +74,66 @@ export default async function HomePage() {
         )}
       </section>
 
-      <section className="home-section" aria-label="How GreenBasket works">
+      <section className="home-section" id="why" aria-labelledby="why-title">
+        <div className="section-head">
+          <h2 id="why-title">Why GreenBasket</h2>
+        </div>
+        <div className="grid-3">
+          <div className="panel">
+            <h3>Live shelf counts</h3>
+            <p className="muted" style={{ margin: "6px 0 0" }}>
+              Stock on every card is the store's real count — if it says 5 left, there are 5 left.
+            </p>
+          </div>
+          <div className="panel">
+            <h3>Honest bazar prices</h3>
+            <p className="muted" style={{ margin: "6px 0 0" }}>
+              Discounts struck through, delivery fees shown before you pay, totals frozen at order.
+            </p>
+          </div>
+          <div className="panel">
+            <h3>Same-day, your area</h3>
+            <p className="muted" style={{ margin: "6px 0 0" }}>
+              Neighbourhood stores deliver to Dhanmondi, Uttara and Mirpur the same day you order.
+            </p>
+          </div>
+          <div className="panel">
+            <h3>Cash at the door</h3>
+            <p className="muted" style={{ margin: "6px 0 0" }}>
+              Pay the rider in cash or online — no card, no advance, cancel free before dispatch.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-section" aria-labelledby="areas-title">
+        <div className="section-head">
+          <h2 id="areas-title">Delivery areas</h2>
+          <Link href="/shop" className="auth-link">Shop your store →</Link>
+        </div>
+        <div className="grid-3">
+          <div className="panel">
+            <h3>Dhanmondi</h3>
+            <p className="muted" style={{ margin: "6px 0 0" }}>
+              GreenBasket Fresh Point — morning fish, rooftop herbs and daily needs.
+            </p>
+          </div>
+          <div className="panel">
+            <h3>Uttara</h3>
+            <p className="muted" style={{ margin: "6px 0 0" }}>
+              North-end staples: rice, lentils, oil and family packs at bazar rates.
+            </p>
+          </div>
+          <div className="panel">
+            <h3>Mirpur</h3>
+            <p className="muted" style={{ margin: "6px 0 0" }}>
+              West-side fresh greens, fruit and evening tiffin essentials.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-section" id="how" aria-label="How GreenBasket works">
         <div className="grid-3">
           <div className="panel">
             <h3>1 · Pick from the board</h3>
