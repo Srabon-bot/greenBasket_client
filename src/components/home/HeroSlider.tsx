@@ -78,7 +78,7 @@ export function HeroSlider() {
             <p className="sign-kicker">{slide.kicker}</p>
             <h1>{slide.title}</h1>
             <p className="lead">{slide.lead}</p>
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <div className="hero-ctas" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Link className="btn btn-solid" href={slide.cta.href} tabIndex={i === index ? undefined : -1}>
                 {slide.cta.label}
               </Link>
