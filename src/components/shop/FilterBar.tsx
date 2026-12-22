@@ -5,6 +5,7 @@ import {
   type ProductFacets,
   type ShopFilters,
 } from "@/lib/catalog";
+import { FilterDetails } from "@/components/shop/FilterDetails";
 
 /**
  * Plain GET form: every filter becomes a URL param, so results are
@@ -33,6 +34,7 @@ export function FilterBar({
         <button type="submit" className="btn btn-solid">Search</button>
       </div>
 
+      <FilterDetails active={active}>
       <div className="filter-grid">
         <div className="field">
           <label htmlFor="f-category">Category</label>
@@ -120,6 +122,7 @@ export function FilterBar({
           ) : null}
         </div>
       </div>
+      </FilterDetails>
     </form>
   );
 }

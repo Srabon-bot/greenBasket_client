@@ -47,7 +47,7 @@ export default async function HomePage() {
             <Link href="/shop" className="auth-link">All bargains →</Link>
           </div>
           <Reveal>
-          <div className="product-grid">
+          <div className="product-grid offers-rail">
             {offers.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
