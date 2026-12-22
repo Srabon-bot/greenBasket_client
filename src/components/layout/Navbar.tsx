@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Heart, Home, LayoutDashboard, Search, ShoppingBasket, ShoppingBag, Store } from "lucide-react";
+import { Heart, Home, LayoutDashboard, Menu, Search, ShoppingBasket, ShoppingBag, Store } from "lucide-react";
 import { signOut, useSession } from "@/lib/auth-client";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { CartCount } from "@/components/cart/CartCount";
@@ -75,6 +75,31 @@ export function Navbar() {
             </>
           )}
         </nav>
+
+        {/* Tablet / small-window band (761-1024): one compact menu instead of a wrapped row. */}
+        <details className="nav-menu">
+          <summary aria-label="Menu">
+            <Menu size={20} aria-hidden />
+          </summary>
+          <div className="nav-pop">
+            <Link href="/">Home</Link>
+            <Link href="/shop">Shop</Link>
+            <Link href="/stores">Stores</Link>
+            {user ? (
+              <>
+                <Link href="/wishlist">Wishlist</Link>
+                <Link href="/orders">My orders</Link>
+                <Link href="/dashboard">Dashboard</Link>
+                <button type="button" onClick={handleLogout}>Logout</button>
+              </>
+            ) : (
+              <>
+                <Link href="/login">Login</Link>
+                <Link href="/register">Register</Link>
+              </>
+            )}
+          </div>
+        </details>
 
         <div className="top-actions">
           <ThemeToggle />
