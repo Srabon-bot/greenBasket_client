@@ -768,3 +768,37 @@ header.top { padding-top: env(safe-area-inset-top, 0px); }
   .dash-layout > * { min-width: 0; }
   .dash-nav { min-width: 0; overflow: hidden; }
 }
+
+/* ---------- hero signboard: two-column with live today's-board card ---------- */
+.signboard-main {
+  display: grid; gap: 28px; align-items: start;
+  grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.6fr);
+}
+.hero-board {
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px;
+  padding: 14px 16px; margin-top: 6px;
+}
+.hero-board-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  font-family: var(--font-baloo), sans-serif; font-weight: 700; font-size: 17px;
+  padding-bottom: 10px; border-bottom: 1.5px dashed var(--line-input); margin-bottom: 6px;
+}
+.hero-board-head a { font-family: inherit; font-size: 13.5px; }
+.hero-board-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.hero-board-item {
+  display: flex; align-items: center; gap: 12px; min-height: 52px;
+  padding: 7px 2px; color: var(--text); text-decoration: none;
+  border-bottom: 1px dashed var(--line);
+}
+.hero-board-list li:last-child .hero-board-item { border-bottom: 0; }
+.hero-board-item img, .hero-board-thumb {
+  width: 42px; height: 42px; border-radius: 9px; object-fit: cover; flex: none;
+  background: var(--surface-2); display: grid; place-items: center; font-size: 20px;
+  border: 1px solid var(--line);
+}
+.hero-board-name { font-weight: 600; font-size: 15px; flex: 1; min-width: 0; }
+.hero-board-item b { font-family: var(--font-baloo), sans-serif; font-size: 17px; white-space: nowrap; }
+@media (max-width: 900px) {
+  .signboard-main { grid-template-columns: 1fr; gap: 18px; }
+  .hero-board { margin-top: 0; }
+}

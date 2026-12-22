@@ -13,12 +13,39 @@ export const dynamic = "force-dynamic";
  */
 export default async function HomePage() {
   const [featured, offers] = await Promise.all([fetchFeatured(8), fetchOffers(4)]);
+  const board = (offers.length > 0 ? offers : featured).slice(0, 3);
 
   return (
     <main className="page wrap">
       <section className="hero">
         <div className="signboard">
-          <HeroSlider />
+          <div className="signboard-main">
+            <HeroSlider />
+            {board.length > 0 ? (
+              <aside className="hero-board" aria-label="Today's board">
+                <div className="hero-board-head">
+                  <span>Today's board</span>
+                  <Link href="/shop">See all →</Link>
+                </div>
+                <ul className="hero-board-list">
+                  {board.map((product) => (
+                    <li key={product.id}>
+                      <Link href={`/shop/${product.slug || product.id}`} className="hero-board-item">
+                        {product.image ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={product.image} alt="" loading="lazy" />
+                        ) : (
+                          <span className="hero-board-thumb" aria-hidden="true">🥬</span>
+                        )}
+                        <span className="hero-board-name">{product.name}</span>
+                        <b>৳{product.finalPrice}</b>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            ) : null}
+          </div>
           <div className="hero-stats">
             <div>
               <b>3 stores</b>
