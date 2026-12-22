@@ -25,6 +25,7 @@ export function Footer() {
             <Link href="/shop">All products</Link>
             <Link href="/#offers">Special offers</Link>
             <Link href="/cart">My cart</Link>
+            <Link href="/wishlist">My wishlist</Link>
             <Link href="/dashboard">Track order</Link>
           </nav>
           <nav aria-label="Dashboard">

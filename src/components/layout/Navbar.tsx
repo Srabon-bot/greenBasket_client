@@ -76,6 +76,7 @@ export function Navbar() {
                 <Link href="/dashboard">Dashboard</Link>
                 <Link href="/cart">My cart</Link>
                 <Link href="/orders">My orders</Link>
+                <Link href="/wishlist">My wishlist</Link>
                 <button type="button" onClick={handleLogout}>Logout</button>
               </div>
             </details>

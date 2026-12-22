@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { fetchProduct, fetchReviews, fetchStore } from "@/lib/catalog";
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { ReviewForm } from "@/components/reviews/ReviewForm";
+import { WishlistButton } from "@/components/wishlist/WishlistButton";
 import { getAuth } from "@/lib/auth";
 
 type Params = Promise<{ slugOrId: string }>;
@@ -87,6 +88,7 @@ export default async function ProductPage({ params }: { params: Params }) {
 
           <div className="detail-actions">
             <AddToCartButton productId={product.id} stock={product.stock} />
+            <WishlistButton productId={product.id} productName={product.name} />
             <Link href="/shop" className="btn btn-line">Keep shopping</Link>
           </div>
           <p className="muted" style={{ fontSize: 13, margin: "8px 0 0" }}>

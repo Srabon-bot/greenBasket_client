@@ -583,3 +583,12 @@ main.page { padding-bottom: 20px; }
 .star-pick { display: flex; gap: 4px; }
 .star-btn { background: none; border: 0; padding: 2px 3px; font-size: 26px; line-height: 1; color: var(--muted); cursor: pointer; }
 .star-btn.on { color: var(--accent-bright, #e8336d); }
+
+/* ---------- wishlist ---------- */
+.card-actions { display: flex; gap: 8px; align-items: stretch; }
+.card-actions > button:first-child { flex: 1; }
+.wish-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; border: 2px solid var(--line-input); border-radius: 9px; background: var(--bg); color: var(--muted); cursor: pointer; padding: 0 10px; }
+.wish-btn:hover { color: var(--accent-bright, #e8336d); border-color: var(--accent-bright, #e8336d); }
+.wish-btn.on { color: var(--accent-bright, #e8336d); border-color: var(--accent-bright, #e8336d); }
+.wish-btn:disabled { opacity: .55; cursor: wait; }
+.detail-actions .wish-btn { min-height: 44px; }

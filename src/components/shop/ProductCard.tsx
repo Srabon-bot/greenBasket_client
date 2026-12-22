@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
+import { WishlistButton } from "@/components/wishlist/WishlistButton";
 
 function stockLabel(product: Product) {
   if (product.stock <= 0) return { text: "Out of stock", className: "stock out" };
@@ -45,7 +46,10 @@ export function ProductCard({ product }: { product: Product }) {
             </span>
           ) : null}
         </div>
-        <AddToCartButton productId={product.id} stock={product.stock} label="Add" />
+        <div className="card-actions">
+          <AddToCartButton productId={product.id} stock={product.stock} label="Add" />
+          <WishlistButton productId={product.id} productName={product.name} />
+        </div>
       </div>
     </article>
   );
