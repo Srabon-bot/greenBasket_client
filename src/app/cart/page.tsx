@@ -6,6 +6,7 @@ import { getAuth } from "@/lib/auth";
 import { fetchServerCart } from "@/lib/server-cart";
 import { CartLineControls } from "@/components/cart/CartLineControls";
 import { ClearCartButton, CouponForm } from "@/components/cart/CartActions";
+import { Collapsible } from "@/components/mobile/Collapsible";
 
 export const metadata: Metadata = { title: "Your cart" };
 
@@ -116,20 +117,23 @@ export default async function CartPage() {
 
         <aside className="panel cart-summary" aria-label="Order summary">
           <h2>Summary</h2>
-          <dl className="summary-rows">
-            <div><dt>Subtotal</dt><dd>৳{cart.subtotal}</dd></div>
-            {cart.discount > 0 ? <div><dt>Discount</dt><dd className="save">−৳{cart.discount}</dd></div> : null}
-            <div><dt>Delivery</dt><dd>৳{cart.deliveryFee}</dd></div>
-            <div className="summary-total"><dt>Total</dt><dd>৳{cart.total}</dd></div>
-          </dl>
+          <Collapsible label={<>Summary · <b>৳{cart.total}</b></>}>
+            <dl className="summary-rows">
+              <div><dt>Subtotal</dt><dd>৳{cart.subtotal}</dd></div>
+              {cart.discount > 0 ? <div><dt>Discount</dt><dd className="save">−৳{cart.discount}</dd></div> : null}
+              <div><dt>Delivery</dt><dd>৳{cart.deliveryFee}</dd></div>
+              <div className="summary-total"><dt>Total</dt><dd>৳{cart.total}</dd></div>
+            </dl>
 
-          <CouponForm appliedCode={cart.couponCode} />
+            <CouponForm appliedCode={cart.couponCode} />
 
-          <div className="summary-actions">
-            <Link href="/checkout" className="btn btn-solid">Proceed to checkout</Link>
-            <Link href="/shop" className="btn btn-line">Add more items</Link>
-            <ClearCartButton />
-          </div>
+            <div className="summary-actions">
+              <Link href="/shop" className="btn btn-line">Add more items</Link>
+              <ClearCartButton />
+            </div>
+          </Collapsible>
+
+          <Link href="/checkout" className="btn btn-solid summary-primary">Proceed to checkout · ৳{cart.total}</Link>
           <p className="muted" style={{ margin: "10px 0 0", fontSize: 13 }}>
             Cash on delivery today; card, bKash and Nagad arrive with the payment slice.
           </p>

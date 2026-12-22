@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { placeOrder } from "@/lib/order-api";
 import type { CartView } from "@/lib/cart-types";
+import { Collapsible } from "@/components/mobile/Collapsible";
 
 export function CheckoutForm({ cart }: { cart: CartView }) {
   const router = useRouter();
@@ -102,16 +103,18 @@ export function CheckoutForm({ cart }: { cart: CartView }) {
 
       <aside className="panel checkout-summary" aria-label="Order summary">
         <h2>Order summary</h2>
-        <dl className="summary-rows">
-          <div><dt>Subtotal</dt><dd>৳{cart.subtotal}</dd></div>
-          {cart.discount > 0 ? <div><dt>Discount</dt><dd className="save">−৳{cart.discount}</dd></div> : null}
-          <div><dt>Delivery</dt><dd>৳{cart.deliveryFee}</dd></div>
-          <div className="summary-total"><dt>Total</dt><dd>৳{cart.total}</dd></div>
-        </dl>
-        <div className="field">
-          <label htmlFor="co-coupon">Coupon code (optional)</label>
-          <input id="co-coupon" name="couponCode" defaultValue={cart.couponCode ?? ""} autoComplete="off" />
-        </div>
+        <Collapsible label={<>Summary · <b>৳{cart.total}</b></>}>
+          <dl className="summary-rows">
+            <div><dt>Subtotal</dt><dd>৳{cart.subtotal}</dd></div>
+            {cart.discount > 0 ? <div><dt>Discount</dt><dd className="save">−৳{cart.discount}</dd></div> : null}
+            <div><dt>Delivery</dt><dd>৳{cart.deliveryFee}</dd></div>
+            <div className="summary-total"><dt>Total</dt><dd>৳{cart.total}</dd></div>
+          </dl>
+          <div className="field">
+            <label htmlFor="co-coupon">Coupon code (optional)</label>
+            <input id="co-coupon" name="couponCode" defaultValue={cart.couponCode ?? ""} autoComplete="off" />
+          </div>
+        </Collapsible>
         <button type="submit" className="btn btn-solid checkout-submit" disabled={busy}>
           {busy ? "Placing your order…" : `Place order · ৳${cart.total}`}
         </button>
