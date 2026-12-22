@@ -821,3 +821,12 @@ header.top { padding-top: env(safe-area-inset-top, 0px); }
   .signboard h1 { font-size: clamp(44px, 4vw, 58px); }
   .section-head h2 { font-size: 30px; }
 }
+
+/* ---------- FHD wide band 1600+: use the canvas ---------- */
+@media (min-width: 1600px) {
+  .wrap { max-width: 1560px; padding-inline: 40px; }
+  .signboard h1 { font-size: clamp(52px, 4.6vw, 68px); }
+  .product-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .hero { padding-top: 36px; }
+  .home-section { margin-top: 44px; }
+}
