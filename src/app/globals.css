@@ -761,3 +761,6 @@ header.top { padding-top: env(safe-area-inset-top, 0px); }
   .cart-label { display: none; }
   .offers-rail { margin-inline: -20px; padding-inline: 20px; }
 }
+@media (max-width: 400px) {
+  .brand-word { display: none; }
+}
