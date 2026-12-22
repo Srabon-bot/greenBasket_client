@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ShoppingBasket } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { Heart, Home, LayoutDashboard, ShoppingBasket, ShoppingBag, Store } from "lucide-react";
 import { signOut, useSession } from "@/lib/auth-client";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { CartCount } from "@/components/cart/CartCount";
@@ -15,8 +15,17 @@ import { CartCount } from "@/components/cart/CartCount";
  * Session is client-side via Better Auth; the API re-verifies every
  * request server-side, so this is UX state only.
  */
+const TABS = [
+  { href: "/", label: "Home", icon: Home },
+  { href: "/shop", label: "Shop", icon: ShoppingBag },
+  { href: "/stores", label: "Stores", icon: Store },
+  { href: "/wishlist", label: "Saved", icon: Heart },
+  { href: "/dashboard", label: "Account", icon: LayoutDashboard },
+];
+
 export function Navbar() {
   const router = useRouter();
+  const pathname = usePathname();
   const { data: session, isPending } = useSession();
   const user = session?.user;
   const initial = (user?.name || user?.email || "G").charAt(0).toUpperCase();
@@ -28,6 +37,7 @@ export function Navbar() {
   }
 
   return (
+    <>
     <header className="top">
       <div className="wrap top-row">
         <Link className="brand" href="/" aria-label="GreenBasket home">
@@ -85,5 +95,17 @@ export function Navbar() {
         </div>
       </div>
     </header>
+    <nav className="tabbar" aria-label="Mobile">
+      {TABS.map(({ href, label, icon: Icon }) => {
+        const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+        return (
+          <Link key={href} href={href} className={`tab-item${active ? " on" : ""}`} aria-current={active ? "page" : undefined}>
+            <Icon size={21} aria-hidden />
+            <span>{label}</span>
+          </Link>
+        );
+      })}
+    </nav>
+    </>
   );
 }
