@@ -554,3 +554,14 @@ main.page { padding-bottom: 20px; }
 .as-link:disabled { opacity: .5; cursor: not-allowed; }
 .stat-grid + h2, .dash-stack h3 { font-size: 19px; margin: 0; }
 .order-head-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* ---------- hero slider ---------- */
+.hero-slides { position: relative; }
+.hero-slide { position: absolute; inset: 0; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .45s ease, transform .45s ease; }
+.hero-slide.on { position: relative; opacity: 1; transform: none; pointer-events: auto; }
+.hero-dots { display: flex; gap: 8px; margin-top: 20px; }
+.hero-dot { width: 26px; height: 8px; border-radius: 999px; border: 1.5px solid var(--line-input); background: transparent; padding: 0; cursor: pointer; }
+.hero-dot.on { background: var(--accent, #FFB81C); border-color: var(--accent, #FFB81C); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { transition: none; transform: none; }
+}

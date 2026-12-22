@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { fetchFeatured } from "@/lib/catalog";
 import { ProductCard } from "@/components/shop/ProductCard";
+import { HeroSlider } from "@/components/home/HeroSlider";
 
 export const dynamic = "force-dynamic";
 
@@ -16,22 +17,7 @@ export default async function HomePage() {
     <main className="page wrap">
       <section className="hero">
         <div className="signboard">
-          <p className="sign-kicker">From Dhaka neighbourhood stores, delivered today</p>
-          <h1>
-            Fresh groceries, <span className="hl">straight from the bazar.</span>
-          </h1>
-          <p className="lead">
-            Rice, fish, mangoes and daily needs from three neighbourhood stores in
-            Dhanmondi, Uttara and Mirpur. Pay cash on delivery or online.
-          </p>
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <Link className="btn btn-solid" href="/shop">
-              Shop now
-            </Link>
-            <Link className="btn btn-line" href="/dashboard">
-              Your dashboard
-            </Link>
-          </div>
+          <HeroSlider />
           <div className="hero-stats">
             <div>
               <b>3 stores</b>
