@@ -72,7 +72,7 @@ export function Navbar() {
           <ThemeToggle />
           <Link className="icon-btn" href="/cart" aria-label="Cart">
             <ShoppingBasket size={18} aria-hidden />
-            Cart <CartCount />
+            <span className="cart-label">Cart</span> <CartCount />
           </Link>
           {user ? (
             <details className="profile-menu">

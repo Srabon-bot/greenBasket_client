@@ -750,3 +750,14 @@ header.top { padding-top: env(safe-area-inset-top, 0px); }
     background: var(--bg); padding: 10px 0; z-index: 30; margin-bottom: 0;
   }
 }
+
+/* ---------- mobile fixes: header fit + offers rail alignment ---------- */
+@media (max-width: 760px) {
+  .brand { gap: 8px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-word { font-size: 17px; }
+  .top-actions { gap: 6px; }
+  .icon-btn { padding: 8px 9px; }
+  .cart-label { display: none; }
+  .offers-rail { margin-inline: -20px; padding-inline: 20px; }
+}
