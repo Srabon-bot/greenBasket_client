@@ -50,11 +50,30 @@ pattern assets in `public/pattern/`.
       +/−, remove, clear, coupon apply/remove, stock clamping warnings and
       price-change notes; add-to-cart on shop cards and product detail;
       live navbar count; guarded for signed-in users
-- [x] Checkout slice: address form with inline validation, COD payment
-      (online payment disabled until S6), coupon, order placement with frozen
-      totals and cart clear; `/orders` list and `/orders/[id]` detail with
-      items, delivery, payment and status history
-- [ ] Next slices: online payment, role dashboards
+- [x] Checkout slice: address form with inline validation, COD payment,
+      coupon, order placement with frozen totals and cart clear; `/orders`
+      list and `/orders/[id]` detail with items, delivery, payment, status
+      history and customer cancel before dispatch
+- [x] Manager dashboard (`/dashboard/manager`): aggregated overview, own-store
+      product CRUD (create/edit/archive), incoming orders with legal status
+      transitions only, store settings, profile
+- [x] Admin dashboard (`/dashboard/admin`): platform overview, manager
+      activate/suspend, all orders, transactions with status filter, stores
+      CRUD with manager assignment, coupons CRUD, categories manager, profile
+- [x] Customer account (`/dashboard/account`): own order stats, recent
+      orders, profile
+- [x] Home experience: three-slide hero (autoplay pauses, reduced-motion
+      respected), special-offers rail, featured products, Why GreenBasket,
+      delivery areas, how-it-works, Motion scroll reveals + card hovers
+- [x] States and bonuses: global error boundary, per-route skeletons, themed
+      404, empty states (shop/cart/orders/wishlist/reviews), coupons,
+      purchase-tied product reviews, wishlist (page, heart toggles, navbar),
+      public store directory + storefront pages (`/stores`)
+- [x] Accessibility/responsive pass: skip link, visible focus, aria-labelled
+      controls, verified no horizontal overflow at 360/768/1440
+- [ ] Deferred by plan: online-payment UI (S6 — API callbacks ready, checkout
+      currently cash on delivery) and AI assistant UI (S7 — API ready,
+      footer link hidden until it ships)
 
 Demo accounts (roles are DB rows; the API re-checks them on every request):
 `admin@greenbasket.app` (admin), `manager@greenbasket.app` (manager of the
