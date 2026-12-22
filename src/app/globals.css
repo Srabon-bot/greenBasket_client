@@ -157,7 +157,7 @@ footer.site-footer h3 { font-size: 17px; margin-bottom: 9px; }
 .signboard h1 { font-size: clamp(36px, 6vw, 52px); font-weight: 800; text-wrap: balance; }
 .signboard h1 .hl { color: var(--primary); text-decoration: underline; text-decoration-color: var(--accent-bright); text-decoration-thickness: 5px; text-underline-offset: 7px; }
 [data-theme="light"] .signboard h1 .hl { color: #8a5a00; }
-.signboard p.lead { color: var(--muted); font-size: 18px; margin: 18px 0 22px; max-width: 46ch; }
+.signboard p.lead { color: var(--text); font-size: 18px; font-weight: 500; margin: 18px 0 22px; max-width: 46ch; }
 .hero-stats { display: flex; gap: 26px; margin-top: 26px; flex-wrap: wrap; }
 .hero-stats div b { display: block; font-family: var(--font-baloo), sans-serif; font-size: 22px; }
 .hero-stats div span { color: var(--muted); font-size: 13.5px; }
