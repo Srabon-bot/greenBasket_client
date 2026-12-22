@@ -565,3 +565,13 @@ main.page { padding-bottom: 20px; }
 @media (prefers-reduced-motion: reduce) {
   .hero-slide { transition: none; transform: none; }
 }
+
+/* ---------- purposeful motion: card hover lift ---------- */
+@media (hover: hover) {
+  .product-card { transition: transform .2s ease; }
+  .product-card:hover { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-card { transition: none; }
+  .product-card:hover { transform: none; }
+}

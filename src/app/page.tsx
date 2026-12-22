@@ -2,6 +2,7 @@ import Link from "next/link";
 import { fetchFeatured, fetchOffers } from "@/lib/catalog";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { HeroSlider } from "@/components/home/HeroSlider";
+import { Reveal } from "@/components/home/Reveal";
 
 export const dynamic = "force-dynamic";
 
@@ -45,11 +46,13 @@ export default async function HomePage() {
             <h2 id="offers-title">Today's special offers</h2>
             <Link href="/shop" className="auth-link">All bargains →</Link>
           </div>
+          <Reveal>
           <div className="product-grid">
             {offers.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
+          </Reveal>
         </section>
       ) : null}
 
@@ -59,11 +62,13 @@ export default async function HomePage() {
           <Link href="/shop" className="auth-link">See all in the shop →</Link>
         </div>
         {featured.length > 0 ? (
+          <Reveal>
           <div className="product-grid">
             {featured.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
+          </Reveal>
         ) : (
           <div className="panel health-bad" role="status">
             <p style={{ margin: "0 0 6px" }}><b>The catalogue is not loading right now.</b></p>
@@ -78,6 +83,7 @@ export default async function HomePage() {
         <div className="section-head">
           <h2 id="why-title">Why GreenBasket</h2>
         </div>
+        <Reveal>
         <div className="grid-3">
           <div className="panel">
             <h3>Live shelf counts</h3>
@@ -104,6 +110,7 @@ export default async function HomePage() {
             </p>
           </div>
         </div>
+        </Reveal>
       </section>
 
       <section className="home-section" aria-labelledby="areas-title">
@@ -111,6 +118,7 @@ export default async function HomePage() {
           <h2 id="areas-title">Delivery areas</h2>
           <Link href="/shop" className="auth-link">Shop your store →</Link>
         </div>
+        <Reveal>
         <div className="grid-3">
           <div className="panel">
             <h3>Dhanmondi</h3>
@@ -131,9 +139,11 @@ export default async function HomePage() {
             </p>
           </div>
         </div>
+        </Reveal>
       </section>
 
       <section className="home-section" id="how" aria-label="How GreenBasket works">
+        <Reveal>
         <div className="grid-3">
           <div className="panel">
             <h3>1 · Pick from the board</h3>
@@ -154,6 +164,7 @@ export default async function HomePage() {
             </p>
           </div>
         </div>
+        </Reveal>
       </section>
     </main>
   );
