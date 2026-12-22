@@ -12,7 +12,9 @@ export const dynamic = "force-dynamic";
  * never a blank page.
  */
 export default async function HomePage() {
-  const [featured, offers] = await Promise.all([fetchFeatured(8), fetchOffers(4)]);
+  const [featuredRaw, offers] = await Promise.all([fetchFeatured(16), fetchOffers(4)]);
+  const offerIds = new Set(offers.map((product) => product.id));
+  const featured = featuredRaw.filter((product) => !offerIds.has(product.id)).slice(0, 12);
   const board = (offers.length > 0 ? offers : featured).slice(0, 3);
 
   return (
@@ -74,7 +76,7 @@ export default async function HomePage() {
             <Link href="/shop" className="auth-link">All bargains →</Link>
           </div>
           <Reveal>
-          <div className="product-grid offers-rail">
+          <div className="product-grid offers-rail cols-4">
             {offers.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -90,7 +92,7 @@ export default async function HomePage() {
         </div>
         {featured.length > 0 ? (
           <Reveal>
-          <div className="product-grid">
+          <div className="product-grid cols-4">
             {featured.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

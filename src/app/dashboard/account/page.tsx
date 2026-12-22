@@ -15,7 +15,7 @@ export default async function AccountOverviewPage() {
     <div className="dash-stack">
       <section aria-labelledby="cust-stats">
         <h2 id="cust-stats">Your shopping so far</h2>
-        <div className="stat-grid">
+        <div className="stat-grid stat-auto">
           <StatCard label="Total orders" value={s.totalOrders} />
           <StatCard label="Pending" value={s.pendingOrders} tone="warn" />
           <StatCard label="Completed" value={s.completedOrders} tone="good" />

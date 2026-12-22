@@ -856,3 +856,10 @@ header.top { padding-top: env(safe-area-inset-top, 0px); }
   }
   nav.main { margin-inline-start: 0; }
 }
+
+/* ---------- desktop division fit: exact-fill curated grids + stat rows ---------- */
+@media (min-width: 1025px) {
+  .product-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stat-grid.stat-auto { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+}
