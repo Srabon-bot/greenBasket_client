@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Heart, Home, LayoutDashboard, ShoppingBasket, ShoppingBag, Store } from "lucide-react";
+import { Heart, Home, LayoutDashboard, Search, ShoppingBasket, ShoppingBag, Store } from "lucide-react";
 import { signOut, useSession } from "@/lib/auth-client";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { CartCount } from "@/components/cart/CartCount";
@@ -48,6 +48,14 @@ export function Navbar() {
             GreenBasket<small>Smart Grocery Marketplace</small>
           </span>
         </Link>
+
+        <form className="top-search" method="get" action="/shop" role="search">
+          <label className="sr-only" htmlFor="header-search">Search groceries</label>
+          <input id="header-search" name="search" type="search" placeholder="Search rice, fish, mangoes…" />
+          <button type="submit" aria-label="Search">
+            <Search size={17} aria-hidden />
+          </button>
+        </form>
 
         <nav className="main" aria-label="Main">
           <Link href="/">Home</Link>
