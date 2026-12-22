@@ -143,7 +143,7 @@ footer.site-footer h3 { font-size: 17px; margin-bottom: 9px; }
 .hero { padding: 28px 0 8px; }
 .signboard {
   background: var(--surface); border: 2px solid var(--line-input); border-radius: 14px;
-  padding: 30px 32px 68px; box-shadow: 6px 6px 0 var(--accent-bright); position: relative; max-width: 640px;
+  padding: 30px 32px 68px; box-shadow: 6px 6px 0 var(--accent-bright); position: relative;
 }
 .signboard::before {
   content: ""; position: absolute; left: 14px; right: 14px; bottom: 12px; height: 34px;
@@ -829,4 +829,10 @@ header.top { padding-top: env(safe-area-inset-top, 0px); }
   .product-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .hero { padding-top: 36px; }
   .home-section { margin-top: 44px; }
+}
+
+/* ---------- desktop division fit: hero spans container, stats spread ---------- */
+@media (min-width: 1025px) {
+  .signboard-main { grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.45fr); }
+  .hero-stats { justify-content: space-between; }
 }
