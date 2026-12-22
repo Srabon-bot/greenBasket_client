@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fetchFeatured } from "@/lib/catalog";
+import { fetchFeatured, fetchOffers } from "@/lib/catalog";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { HeroSlider } from "@/components/home/HeroSlider";
 
@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
  * never a blank page.
  */
 export default async function HomePage() {
-  const featured = await fetchFeatured(8);
+  const [featured, offers] = await Promise.all([fetchFeatured(8), fetchOffers(4)]);
 
   return (
     <main className="page wrap">
@@ -38,6 +38,20 @@ export default async function HomePage() {
           <img className="corner-motif cr" src="/pattern/kalka-corner.svg" alt="" aria-hidden />
         </div>
       </section>
+
+      {offers.length > 0 ? (
+        <section className="home-section" id="offers" aria-labelledby="offers-title">
+          <div className="section-head">
+            <h2 id="offers-title">Today's special offers</h2>
+            <Link href="/shop" className="auth-link">All bargains →</Link>
+          </div>
+          <div className="product-grid">
+            {offers.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="home-section" aria-labelledby="featured-title">
         <div className="section-head">

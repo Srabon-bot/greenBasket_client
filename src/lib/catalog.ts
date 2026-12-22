@@ -113,6 +113,21 @@ export async function fetchFeatured(limit = 8): Promise<Product[]> {
   }
 }
 
+/** Discounted products for the home offers rail; [] when none/unavailable. */
+export async function fetchOffers(limit = 4): Promise<Product[]> {
+  try {
+    const res = await fetch(`${serverApiUrl()}/api/products/offers?limit=${limit}`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(8_000),
+    });
+    if (!res.ok) return [];
+    const data = (await res.json()) as { items?: Product[] };
+    return Array.isArray(data.items) ? data.items.filter((p) => p.discountPercent > 0) : [];
+  } catch {
+    return [];
+  }
+}
+
 /** Product detail by slug or id; null when it does not exist (or is inactive). */
 export async function fetchProduct(slugOrId: string): Promise<Product | null> {
   try {
