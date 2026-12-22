@@ -863,3 +863,12 @@ header.top { padding-top: env(safe-area-inset-top, 0px); }
   .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .stat-grid.stat-auto { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 }
+
+/* ---------- FHD division balance: forms and panels scale with container ---------- */
+@media (min-width: 1600px) {
+  .dash-form { max-width: 920px; }
+  .section-head h2 { font-size: 34px; }
+  .home-section .panel h3 { font-size: 21px; }
+  .home-section .panel p { font-size: 16px; }
+  .detail-desc { max-width: 72ch; }
+}
