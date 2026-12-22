@@ -195,6 +195,21 @@ export async function fetchStore(slugOrId: string): Promise<Store | null> {
   }
 }
 
+/** Public store directory; [] when the API is unavailable. */
+export async function fetchStores(): Promise<Store[]> {
+  try {
+    const res = await fetch(`${serverApiUrl()}/api/stores`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(8_000),
+    });
+    if (!res.ok) return [];
+    const data = (await res.json()) as { items?: Store[] };
+    return Array.isArray(data.items) ? data.items : [];
+  } catch {
+    return [];
+  }
+}
+
 /** Build a /shop URL from filters, preserving everything but overriding page. */
 export function shopHref(filters: ShopFilters, page?: number): string {
   const params = new URLSearchParams();

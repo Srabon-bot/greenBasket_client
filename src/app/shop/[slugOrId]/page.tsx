@@ -110,9 +110,10 @@ export default async function ProductPage({ params }: { params: Params }) {
             {store.freeDeliveryOver != null ? ` (free over ৳${store.freeDeliveryOver})` : ""}
             {store.productCount != null ? ` · ${store.productCount} products` : ""}
           </p>
-          <Link href={`/shop?store=${store.slug}`} className="auth-link" style={{ display: "inline-block", marginTop: 8 }}>
-            See everything from this store →
-          </Link>
+          <span style={{ display: "flex", gap: 16, flexWrap: "wrap", marginTop: 8 }}>
+            <Link href={`/stores/${store.slug}`} className="auth-link">Visit storefront →</Link>
+            <Link href={`/shop?store=${store.slug}`} className="auth-link">See everything from this store →</Link>
+          </span>
         </section>
       ) : null}
 

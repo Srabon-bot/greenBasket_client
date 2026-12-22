@@ -42,6 +42,7 @@ export function Navbar() {
         <nav className="main" aria-label="Main">
           <Link href="/">Home</Link>
           <Link href="/shop">Shop</Link>
+          <Link href="/stores">Stores</Link>
           {user ? (
             <>
               <Link href="/dashboard">Dashboard</Link>
