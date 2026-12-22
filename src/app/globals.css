@@ -873,29 +873,43 @@ header.top { padding-top: env(safe-area-inset-top, 0px); }
   .detail-desc { max-width: 72ch; }
 }
 
-/* ---------- hero: stable-height stacked slides + market photo background ---------- */
+/* ---------- hero: stable-height stacked slides + per-slide photo ---------- */
 .hero-slides { display: grid; min-height: 340px; }
 .hero-slide {
-  grid-area: 1 / 1; position: static; inset: auto;
+  grid-area: 1 / 1; position: relative; inset: auto;
   display: flex; flex-direction: column;
 }
+.hero-slide > *:not(.hero-slide-bg) { position: relative; z-index: 1; }
+.hero-slide-bg {
+  position: absolute; inset: 0; z-index: 0; border-radius: 10px; overflow: hidden;
+  background-size: cover; background-position: center right; background-repeat: no-repeat;
+}
+/* Scrim only where the text sits: readable left, clear photo right. */
+.hero-slide-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg,
+    rgb(21 24 43 / 0.94) 0%, rgb(21 24 43 / 0.86) 38%,
+    rgb(21 24 43 / 0.55) 62%, rgb(21 24 43 / 0.18) 100%);
+}
+[data-theme="light"] .hero-slide-bg::after {
+  background: linear-gradient(100deg,
+    rgb(244 236 216 / 0.96) 0%, rgb(244 236 216 / 0.9) 38%,
+    rgb(244 236 216 / 0.62) 62%, rgb(244 236 216 / 0.22) 100%);
+}
 .hero-ctas { margin-top: auto; }
-.signboard {
-  background-image:
-    linear-gradient(102deg, rgb(21 24 43 / 0.9) 0%, rgb(21 24 43 / 0.78) 46%, rgb(21 24 43 / 0.5) 100%),
-    linear-gradient(to top, rgb(21 24 43 / 0.55), rgb(21 24 43 / 0) 45%),
-    url("https://images.unsplash.com/photo-1488459716781-31db52582fe9?q=80&w=1920&auto=format&fit=crop");
-  background-size: cover; background-position: center right;
-}
-[data-theme="light"] .signboard {
-  background-image:
-    linear-gradient(102deg, rgb(244 236 216 / 0.94) 0%, rgb(244 236 216 / 0.84) 48%, rgb(244 236 216 / 0.58) 100%),
-    linear-gradient(to top, rgb(244 236 216 / 0.65), rgb(244 236 216 / 0) 45%),
-    url("https://images.unsplash.com/photo-1488459716781-31db52582fe9?q=80&w=1920&auto=format&fit=crop");
-}
+.signboard { background-image: none; }
+.corner-motif, .signboard::before { z-index: 2; }
 @media (min-width: 1600px) {
   .hero-slides { min-height: 380px; }
 }
 @media (max-width: 760px) {
   .hero-slides { min-height: 400px; }
+  .hero-slide-bg::after {
+    background: linear-gradient(180deg,
+      rgb(21 24 43 / 0.9) 0%, rgb(21 24 43 / 0.78) 100%);
+  }
+  [data-theme="light"] .hero-slide-bg::after {
+    background: linear-gradient(180deg,
+      rgb(244 236 216 / 0.95) 0%, rgb(244 236 216 / 0.82) 100%);
+  }
 }

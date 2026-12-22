@@ -3,8 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
+/** Per-slide photo chosen to match the slide's promise (verified visually). */
+const img = (id: string) =>
+  `https://images.unsplash.com/${id}?q=85&w=2400&auto=format&fit=crop`;
+
 const SLIDES = [
   {
+    image: img("photo-1488459716781-31db52582fe9"),
     kicker: "From Dhaka neighbourhood stores, delivered today",
     title: (
       <>
@@ -16,6 +21,7 @@ const SLIDES = [
     secondary: { label: "Today's offers", href: "#offers" },
   },
   {
+    image: img("photo-1510130387422-82bed34b37e9"),
     kicker: "Checked at dawn, weighed honestly",
     title: (
       <>
@@ -27,6 +33,7 @@ const SLIDES = [
     secondary: { label: "How it works", href: "#how" },
   },
   {
+    image: img("photo-1542838132-92c53300491e"),
     kicker: "Bazar prices, no haggling needed",
     title: (
       <>
@@ -75,6 +82,11 @@ export function HeroSlider() {
             aria-hidden={i !== index}
             inert={i !== index}
           >
+            <span
+              className="hero-slide-bg"
+              style={{ backgroundImage: `url("${slide.image}")` }}
+              aria-hidden="true"
+            />
             <p className="sign-kicker">{slide.kicker}</p>
             <h1>{slide.title}</h1>
             <p className="lead">{slide.lead}</p>
