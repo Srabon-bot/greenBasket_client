@@ -613,3 +613,4 @@ main.page { padding-bottom: 20px; }
 /* ---------- responsive fix: detail media min-content overflow ---------- */
 .product-detail > *, .detail-media { min-width: 0; }
 .detail-media img { display: block; max-width: 100%; }
+.detail-media { width: 100%; max-width: 100%; box-sizing: border-box; }
