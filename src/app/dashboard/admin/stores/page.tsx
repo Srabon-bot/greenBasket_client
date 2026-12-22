@@ -31,12 +31,12 @@ export default async function AdminStoresPage() {
             <tbody>
               {result.data.items.map((store) => (
                 <tr key={store.id}>
-                  <td><b>{store.name}</b><span className="muted block small">/{store.slug}</span></td>
-                  <td>{store.area || "—"}</td>
-                  <td>{store.phone || "—"}</td>
-                  <td>৳{store.deliveryFee ?? 0}</td>
-                  <td><span className={`chip ${store.status === "inactive" ? "pay-failed" : "pay-paid"}`}>{store.status ?? "active"}</span></td>
-                  <td><Link href={`/dashboard/admin/stores/${store.id}`} className="auth-link">Edit</Link></td>
+                  <td data-label="Store"><b>{store.name}</b><span className="muted block small">/{store.slug}</span></td>
+                  <td data-label="Area">{store.area || "—"}</td>
+                  <td data-label="Phone">{store.phone || "—"}</td>
+                  <td data-label="Delivery">৳{store.deliveryFee ?? 0}</td>
+                  <td data-label="Status"><span className={`chip ${store.status === "inactive" ? "pay-failed" : "pay-paid"}`}>{store.status ?? "active"}</span></td>
+                  <td data-label="Action"><Link href={`/dashboard/admin/stores/${store.id}`} className="auth-link">Edit</Link></td>
                 </tr>
               ))}
             </tbody>

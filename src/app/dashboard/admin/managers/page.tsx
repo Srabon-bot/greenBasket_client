@@ -42,11 +42,11 @@ export default async function AdminManagersPage({ searchParams }: { searchParams
               <tbody>
                 {result.data.items.map((manager) => (
                   <tr key={manager.id}>
-                    <td><b>{manager.name || "—"}</b><span className="muted block small">joined {new Date(manager.createdAt).toLocaleDateString("en-GB")}</span></td>
-                    <td>{manager.email}</td>
-                    <td>{manager.storeName ?? <span className="muted">Unassigned</span>}</td>
-                    <td><span className={`chip ${manager.status === "active" ? "pay-paid" : "pay-failed"}`}>{manager.status}</span></td>
-                    <td><ManagerStatusButton managerId={manager.id} name={manager.name || manager.email} status={manager.status} /></td>
+                    <td data-label="Manager"><b>{manager.name || "—"}</b><span className="muted block small">joined {new Date(manager.createdAt).toLocaleDateString("en-GB")}</span></td>
+                    <td data-label="Email">{manager.email}</td>
+                    <td data-label="Store">{manager.storeName ?? <span className="muted">Unassigned</span>}</td>
+                    <td data-label="Status"><span className={`chip ${manager.status === "active" ? "pay-paid" : "pay-failed"}`}>{manager.status}</span></td>
+                    <td data-label="Action"><ManagerStatusButton managerId={manager.id} name={manager.name || manager.email} status={manager.status} /></td>
                   </tr>
                 ))}
               </tbody>

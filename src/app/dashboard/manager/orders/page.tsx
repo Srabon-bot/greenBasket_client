@@ -53,16 +53,16 @@ export default async function ManagerOrdersPage({ searchParams }: { searchParams
               <tbody>
                 {result.data.items.map((order) => (
                   <tr key={order.id}>
-                    <td><Link href={`/orders/${order.id}`}>{order.orderNumber}</Link></td>
-                    <td>
+                    <td data-label="Order"><Link href={`/orders/${order.id}`}>{order.orderNumber}</Link></td>
+                    <td data-label="Customer">
                       {order.customerName ?? "Customer"}
                       {order.delivery?.phone ? <span className="muted block small">{order.delivery.phone}</span> : null}
                     </td>
-                    <td>{new Date(order.createdAt).toLocaleDateString("en-GB")}</td>
-                    <td>৳{order.total}</td>
-                    <td><span className={`chip pay-${order.paymentStatus}`}>{order.paymentStatus}</span></td>
-                    <td><span className={`chip status-${order.status}`}>{order.status.replaceAll("_", " ")}</span></td>
-                    <td><OrderStatusControl orderId={order.id} orderNumber={order.orderNumber} status={order.status} /></td>
+                    <td data-label="Date">{new Date(order.createdAt).toLocaleDateString("en-GB")}</td>
+                    <td data-label="Total">৳{order.total}</td>
+                    <td data-label="Payment"><span className={`chip pay-${order.paymentStatus}`}>{order.paymentStatus}</span></td>
+                    <td data-label="Status"><span className={`chip status-${order.status}`}>{order.status.replaceAll("_", " ")}</span></td>
+                    <td data-label="Move to"><OrderStatusControl orderId={order.id} orderNumber={order.orderNumber} status={order.status} /></td>
                   </tr>
                 ))}
               </tbody>

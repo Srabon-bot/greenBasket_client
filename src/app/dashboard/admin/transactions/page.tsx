@@ -47,13 +47,13 @@ export default async function AdminTransactionsPage({ searchParams }: { searchPa
               <tbody>
                 {result.data.items.map((tx) => (
                   <tr key={tx.id}>
-                    <td><code>{tx.tranId || tx.id.slice(-8)}</code></td>
-                    <td>{tx.orderNumber ?? "—"}</td>
-                    <td>{tx.customerName ?? tx.customerEmail ?? "—"}</td>
-                    <td>৳{tx.amount}</td>
-                    <td>{tx.gateway}{tx.method ? ` · ${tx.method}` : ""}</td>
-                    <td><span className={`chip pay-${tx.status}`}>{tx.status}</span></td>
-                    <td>{tx.paidAt ? new Date(tx.paidAt).toLocaleString("en-GB") : <span className="muted">—</span>}</td>
+                    <td data-label="Transaction"><code>{tx.tranId || tx.id.slice(-8)}</code></td>
+                    <td data-label="Order">{tx.orderNumber ?? "—"}</td>
+                    <td data-label="Customer">{tx.customerName ?? tx.customerEmail ?? "—"}</td>
+                    <td data-label="Amount">৳{tx.amount}</td>
+                    <td data-label="Gateway">{tx.gateway}{tx.method ? ` · ${tx.method}` : ""}</td>
+                    <td data-label="Status"><span className={`chip pay-${tx.status}`}>{tx.status}</span></td>
+                    <td data-label="Paid at">{tx.paidAt ? new Date(tx.paidAt).toLocaleString("en-GB") : <span className="muted">—</span>}</td>
                   </tr>
                 ))}
               </tbody>

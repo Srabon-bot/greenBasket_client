@@ -56,21 +56,21 @@ export default async function ManagerProductsPage({ searchParams }: { searchPara
               <tbody>
                 {result.data.items.map((product) => (
                   <tr key={product.id}>
-                    <td>
+                    <td data-label="Product">
                       <b>{product.name}</b>
                       <span className="muted block small">{product.unit}</span>
                     </td>
-                    <td>{product.categoryName}</td>
-                    <td>
+                    <td data-label="Category">{product.categoryName}</td>
+                    <td data-label="Price">
                       ৳{product.finalPrice}
                       {product.discountPrice != null ? <s className="muted block small">৳{product.price}</s> : null}
                     </td>
-                    <td>
+                    <td data-label="Stock">
                       {product.stock}
                       {product.stock <= 0 ? <span className="chip status-cancelled block">out</span> : product.stock <= product.lowStockAt ? <span className="chip status-pending block">low</span> : null}
                     </td>
-                    <td><span className="chip">{product.status}</span></td>
-                    <td>
+                    <td data-label="Status"><span className="chip">{product.status}</span></td>
+                    <td data-label="Actions">
                       <div className="row-actions">
                         <Link href={`/dashboard/manager/products/${product.id}`} className="auth-link">Edit</Link>
                         <DeleteProductButton productId={product.id} name={product.name} />

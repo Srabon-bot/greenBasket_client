@@ -49,13 +49,13 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
               <tbody>
                 {result.data.items.map((order) => (
                   <tr key={order.id}>
-                    <td><Link href={`/orders/${order.id}`}>{order.orderNumber}</Link></td>
-                    <td>{order.storeName ?? "—"}</td>
-                    <td>{order.customerName ?? "Customer"}</td>
-                    <td>{new Date(order.createdAt).toLocaleDateString("en-GB")}</td>
-                    <td>৳{order.total}</td>
-                    <td><span className={`chip pay-${order.paymentStatus}`}>{order.paymentStatus}</span></td>
-                    <td><span className={`chip status-${order.status}`}>{order.status.replaceAll("_", " ")}</span></td>
+                    <td data-label="Order"><Link href={`/orders/${order.id}`}>{order.orderNumber}</Link></td>
+                    <td data-label="Store">{order.storeName ?? "—"}</td>
+                    <td data-label="Customer">{order.customerName ?? "Customer"}</td>
+                    <td data-label="Date">{new Date(order.createdAt).toLocaleDateString("en-GB")}</td>
+                    <td data-label="Total">৳{order.total}</td>
+                    <td data-label="Payment"><span className={`chip pay-${order.paymentStatus}`}>{order.paymentStatus}</span></td>
+                    <td data-label="Status"><span className={`chip status-${order.status}`}>{order.status.replaceAll("_", " ")}</span></td>
                   </tr>
                 ))}
               </tbody>

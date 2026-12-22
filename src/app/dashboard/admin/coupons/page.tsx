@@ -27,13 +27,13 @@ export default async function AdminCouponsPage() {
             <tbody>
               {result.data.items.map((coupon) => (
                 <tr key={coupon.id}>
-                  <td><b>{coupon.code}</b></td>
-                  <td>{coupon.type === "percent" ? `${coupon.value}%` : `৳${coupon.amount}`}{coupon.cap ? ` (cap ৳${coupon.cap})` : ""}</td>
-                  <td>৳{coupon.minSpend}</td>
-                  <td>{coupon.usageLimit ?? "∞"} total · {coupon.perUserLimit}/user</td>
-                  <td>{coupon.endsAt ? new Date(coupon.endsAt).toLocaleDateString("en-GB") : <span className="muted">No end</span>}</td>
-                  <td><span className={`chip ${coupon.active ? "pay-paid" : "pay-failed"}`}>{coupon.active ? "active" : "off"}</span></td>
-                  <td><Link href={`/dashboard/admin/coupons/${coupon.id}`} className="auth-link">Edit</Link></td>
+                  <td data-label="Code"><b>{coupon.code}</b></td>
+                  <td data-label="Discount">{coupon.type === "percent" ? `${coupon.value}%` : `৳${coupon.amount}`}{coupon.cap ? ` (cap ৳${coupon.cap})` : ""}</td>
+                  <td data-label="Min spend">৳{coupon.minSpend}</td>
+                  <td data-label="Limits">{coupon.usageLimit ?? "∞"} total · {coupon.perUserLimit}/user</td>
+                  <td data-label="Ends">{coupon.endsAt ? new Date(coupon.endsAt).toLocaleDateString("en-GB") : <span className="muted">No end</span>}</td>
+                  <td data-label="Active"><span className={`chip ${coupon.active ? "pay-paid" : "pay-failed"}`}>{coupon.active ? "active" : "off"}</span></td>
+                  <td data-label="Action"><Link href={`/dashboard/admin/coupons/${coupon.id}`} className="auth-link">Edit</Link></td>
                 </tr>
               ))}
             </tbody>

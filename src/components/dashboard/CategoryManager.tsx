@@ -96,17 +96,17 @@ export function CategoryManager({ categories }: { categories: Category[] }) {
           <tbody>
             {categories.map((category) => (
               <tr key={category.id}>
-                <td>
+                <td data-label="Name">
                   <form id={`cat-${category.id}`} onSubmit={(e) => { e.preventDefault(); save(category, e.currentTarget); }}>
                     <input name="name" defaultValue={category.name} minLength={2} maxLength={80} className="inline-input" aria-label={`Name of ${category.name}`} />
                   </form>
                 </td>
-                <td><code>{category.slug}</code></td>
-                <td>{category.productCount ?? "—"}</td>
-                <td>
+                <td data-label="Slug"><code>{category.slug}</code></td>
+                <td data-label="Products">{category.productCount ?? "—"}</td>
+                <td data-label="Order">
                   <input form={`cat-${category.id}`} name="order" type="number" min="0" step="1" defaultValue={category.order} className="inline-input narrow" aria-label={`Sort order of ${category.name}`} />
                 </td>
-                <td>
+                <td data-label="Actions">
                   <div className="row-actions">
                     <button type="submit" form={`cat-${category.id}`} className="auth-link as-link" disabled={busyId === category.id}>Save</button>
                     <button type="button" className="line-remove" onClick={() => remove(category)} disabled={busyId === category.id}>Delete</button>
