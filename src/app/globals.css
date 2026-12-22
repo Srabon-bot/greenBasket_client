@@ -575,3 +575,11 @@ main.page { padding-bottom: 20px; }
   .product-card { transition: none; }
   .product-card:hover { transform: none; }
 }
+
+/* ---------- reviews ---------- */
+.reviews-panel { margin-top: 18px; }
+.review-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; }
+.review-row { border-top: 1.5px dashed var(--line-input); padding-top: 12px; }
+.star-pick { display: flex; gap: 4px; }
+.star-btn { background: none; border: 0; padding: 2px 3px; font-size: 26px; line-height: 1; color: var(--muted); cursor: pointer; }
+.star-btn.on { color: var(--accent-bright, #e8336d); }

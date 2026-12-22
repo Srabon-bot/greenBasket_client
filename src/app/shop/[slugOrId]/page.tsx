@@ -1,8 +1,11 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { fetchProduct, fetchStore } from "@/lib/catalog";
+import { fetchProduct, fetchReviews, fetchStore } from "@/lib/catalog";
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
+import { ReviewForm } from "@/components/reviews/ReviewForm";
+import { getAuth } from "@/lib/auth";
 
 type Params = Promise<{ slugOrId: string }>;
 
@@ -22,6 +25,12 @@ export default async function ProductPage({ params }: { params: Params }) {
   if (!product) notFound();
 
   const store = product.storeSlug ? await fetchStore(product.storeSlug) : null;
+  const [reviews, session] = await Promise.all([
+    fetchReviews(product.id),
+    getAuth().api.getSession({ headers: await headers() }).catch(() => null),
+  ]);
+  const role = (session?.user as { role?: string } | undefined)?.role;
+  const canReview = Boolean(session) && role === "customer";
   const outOfStock = product.stock <= 0;
 
   return (
@@ -81,7 +90,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             <Link href="/shop" className="btn btn-line">Keep shopping</Link>
           </div>
           <p className="muted" style={{ fontSize: 13, margin: "8px 0 0" }}>
-            Checkout arrives in the next slice.
+            Cash on delivery at your door — tracking link after you order.
           </p>
         </div>
       </div>
@@ -104,6 +113,33 @@ export default async function ProductPage({ params }: { params: Params }) {
           </Link>
         </section>
       ) : null}
+
+      <section className="panel reviews-panel" aria-labelledby="reviews-title">
+        <h2 id="reviews-title">Reviews{product.ratingCount > 0 ? ` · ★ ${product.ratingAvg} (${product.ratingCount})` : ""}</h2>
+        {reviews.length === 0 ? (
+          <p className="muted">No reviews yet — buyers who order this product can be the first to rate it.</p>
+        ) : (
+          <ul className="review-list">
+            {reviews.map((review) => (
+              <li key={review.id} className="review-row">
+                <p style={{ margin: "0 0 4px" }}>
+                  <b>{review.reviewer.name}</b>{" "}
+                  <span aria-label={`${review.rating} out of 5 stars`}>{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</span>{" "}
+                  <span className="muted small">{new Date(review.createdAt).toLocaleDateString("en-GB")}</span>
+                </p>
+                {review.comment ? <p style={{ margin: 0 }}>{review.comment}</p> : null}
+              </li>
+            ))}
+          </ul>
+        )}
+        {canReview ? (
+          <ReviewForm productId={product.id} />
+        ) : (
+          <p className="muted" style={{ marginBottom: 0 }}>
+            <Link href={`/login?next=/shop/${product.slug || product.id}`}>Sign in as a customer</Link> who bought this to leave a review.
+          </p>
+        )}
+      </section>
     </main>
   );
 }

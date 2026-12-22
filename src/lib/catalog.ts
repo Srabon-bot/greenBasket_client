@@ -159,6 +159,28 @@ export type Store = {
   productCount?: number;
 };
 
+export type Review = {
+  id: string;
+  productId: string | null;
+  rating: number;
+  comment: string;
+  reviewer: { id: string | null; name: string; image: string | null };
+  createdAt: string;
+};
+
+/** Public review list for a product; [] when unavailable. */
+export async function fetchReviews(productId: string): Promise<Review[]> {
+  try {
+    const url = `${serverApiUrl()}/api/products/${encodeURIComponent(productId)}/reviews`;
+    const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(8_000) });
+    if (!res.ok) return [];
+    const data = (await res.json()) as { items?: Review[] };
+    return Array.isArray(data.items) ? data.items : [];
+  } catch {
+    return [];
+  }
+}
+
 /** Store detail by slug or id; null when missing. */
 export async function fetchStore(slugOrId: string): Promise<Store | null> {
   try {
