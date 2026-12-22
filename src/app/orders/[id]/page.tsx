@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getAuth } from "@/lib/auth";
 import { fetchServerOrder } from "@/lib/server-orders";
+import { CancelOrderButton } from "@/components/dashboard/CancelOrderButton";
 
 export const metadata: Metadata = { title: "Order" };
 
@@ -27,6 +28,9 @@ export default async function OrderPage({ params }: { params: Params }) {
   const order = await fetchServerOrder(id);
   if (!order) notFound();
 
+  const role = (session.user as { role?: string }).role;
+  const canCancel = role === "customer" && ["pending", "confirmed"].includes(order.status);
+
   return (
     <main className="page wrap order-page">
       <nav className="crumbs" aria-label="Breadcrumb">
@@ -42,7 +46,10 @@ export default async function OrderPage({ params }: { params: Params }) {
             {order.storeName ?? "GreenBasket"} · placed {dateFmt.format(new Date(order.createdAt))}
           </p>
         </div>
-        <span className={`chip status-${order.status}`}>{order.status}</span>
+        <div className="order-head-actions">
+          <span className={`chip status-${order.status}`}>{order.status}</span>
+          {canCancel ? <CancelOrderButton order={order} /> : null}
+        </div>
       </header>
 
       <div className="order-layout">

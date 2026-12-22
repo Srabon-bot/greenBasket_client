@@ -553,3 +553,4 @@ main.page { padding-bottom: 20px; }
 .as-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--info); text-decoration: underline; cursor: pointer; }
 .as-link:disabled { opacity: .5; cursor: not-allowed; }
 .stat-grid + h2, .dash-stack h3 { font-size: 19px; margin: 0; }
+.order-head-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
