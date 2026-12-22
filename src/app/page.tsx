@@ -113,7 +113,7 @@ export default async function HomePage() {
         </Reveal>
       </section>
 
-      <section className="home-section" aria-labelledby="areas-title">
+      <section className="home-section" id="areas" aria-labelledby="areas-title">
         <div className="section-head">
           <h2 id="areas-title">Delivery areas</h2>
           <Link href="/shop" className="auth-link">Shop your store →</Link>

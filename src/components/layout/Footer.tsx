@@ -23,7 +23,7 @@ export function Footer() {
           <nav aria-label="Shop">
             <h3>Shop</h3>
             <Link href="/shop">All products</Link>
-            <Link href="/shop?offers=1">Special offers</Link>
+            <Link href="/#offers">Special offers</Link>
             <Link href="/cart">My cart</Link>
             <Link href="/dashboard">Track order</Link>
           </nav>
@@ -35,9 +35,8 @@ export function Footer() {
           </nav>
           <nav aria-label="Help">
             <h3>Help</h3>
-            <Link href="/assistant">AI assistant</Link>
             <Link href="/#why">Why GreenBasket</Link>
-            <Link href="/#why">Delivery areas</Link>
+            <Link href="/#areas">Delivery areas</Link>
           </nav>
         </div>
         <p className="muted" style={{ marginTop: 26, fontSize: "13.5px" }}>
