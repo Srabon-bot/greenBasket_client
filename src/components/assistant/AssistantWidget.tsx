@@ -210,7 +210,6 @@ export function AssistantWidget() {
       origY: pos.y,
       moved: false,
     };
-    wrapRef.current?.setPointerCapture(event.pointerId);
   };
 
   const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -219,6 +218,11 @@ export function AssistantWidget() {
     const dx = event.clientX - current.startX;
     const dy = event.clientY - current.startY;
     if (!current.moved && Math.hypot(dx, dy) < 6) return;
+    if (!current.moved) {
+      try {
+        wrapRef.current?.setPointerCapture(event.pointerId);
+      } catch { /* pointer already released */ }
+    }
     current.moved = true;
     setPos((previous) => ({ ...previous, ...clampPos(current.origX + dx, current.origY + dy) }));
   };
