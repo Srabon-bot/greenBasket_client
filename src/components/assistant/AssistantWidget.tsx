@@ -200,7 +200,9 @@ export function AssistantWidget() {
   };
 
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if ((event.target as HTMLElement).closest(".launcher-close")) return;
+    // Only the launcher button itself starts a drag. Clicks inside the
+    // chat panel (or on the ✕ badge) must never capture/move/toggle.
+    if (!(event.target as HTMLElement).closest(".assistant-launcher")) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
     try {
       launcherRef.current?.setPointerCapture(event.pointerId);

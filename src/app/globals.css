@@ -1096,3 +1096,11 @@ header.top { padding-top: env(safe-area-inset-top, 0px); }
 @media (max-width: 560px) {
   .sb-row { grid-template-columns: 104px minmax(0, 1fr) 38px; gap: 10px; }
 }
+
+/* ---------- scrollable chip nav: fade cue so clipping reads as intentional ---------- */
+@media (max-width: 1024px) {
+  .dash-nav ul {
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, black calc(100% - 40px), transparent);
+  }
+}
