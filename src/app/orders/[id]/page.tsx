@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { getAuth } from "@/lib/auth";
 import { fetchServerOrder } from "@/lib/server-orders";
 import { CancelOrderButton } from "@/components/dashboard/CancelOrderButton";
+import { PayNowButton } from "@/components/checkout/PayNowButton";
 
 export const metadata: Metadata = { title: "Order" };
 
@@ -30,6 +31,11 @@ export default async function OrderPage({ params }: { params: Params }) {
 
   const role = (session.user as { role?: string }).role;
   const canCancel = role === "customer" && ["pending", "confirmed"].includes(order.status);
+  const canPay =
+    role === "customer" &&
+    order.paymentMethod !== "cod" &&
+    order.paymentStatus !== "paid" &&
+    !["cancelled", "delivered"].includes(order.status);
 
   return (
     <main className="page wrap order-page">
@@ -48,6 +54,7 @@ export default async function OrderPage({ params }: { params: Params }) {
         </div>
         <div className="order-head-actions">
           <span className={`chip status-${order.status}`}>{order.status}</span>
+          {canPay ? <PayNowButton orderId={order.id} /> : null}
           {canCancel ? <CancelOrderButton order={order} /> : null}
         </div>
       </header>

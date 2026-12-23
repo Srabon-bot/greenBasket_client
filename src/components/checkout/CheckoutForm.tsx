@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { placeOrder } from "@/lib/order-api";
+import { initiatePayment, placeOrder } from "@/lib/order-api";
 import type { CartView } from "@/lib/cart-types";
 import { Collapsible } from "@/components/mobile/Collapsible";
 
@@ -39,6 +39,22 @@ export function CheckoutForm({ cart }: { cart: CartView }) {
       toast.success(result.duplicated ? "This order was already placed" : "Order placed", {
         description: order ? `Order ${order.orderNumber}` : undefined,
       });
+      if (payment !== "cod" && order) {
+        try {
+          const session = await initiatePayment(order.id);
+          // Full navigation (not router.push): the gateway is another origin.
+          window.location.assign(session.gatewayUrl);
+          return;
+        } catch (gatewayError) {
+          // The order exists and stays payable; offer the order page instead.
+          toast.error("Order saved, but the gateway did not open", {
+            description: gatewayError instanceof Error ? gatewayError.message : undefined,
+          });
+          router.push(`/orders/${order.id}`);
+          router.refresh();
+          return;
+        }
+      }
       router.push(`/orders?placed=${encodeURIComponent(order?.orderNumber ?? "")}`);
       router.refresh();
     } catch (error) {
@@ -91,11 +107,17 @@ export function CheckoutForm({ cart }: { cart: CartView }) {
               <small>Pay the rider when your groceries arrive.</small>
             </span>
           </label>
-          <label className="pay-opt disabled" aria-disabled="true">
-            <input type="radio" name="paymentMethod" value="sslcommerz" disabled />
+          <label className={`pay-opt ${payment === "sslcommerz" ? "on" : ""}`}>
+            <input
+              type="radio"
+              name="paymentMethod"
+              value="sslcommerz"
+              checked={payment === "sslcommerz"}
+              onChange={() => setPayment("sslcommerz")}
+            />
             <span>
               <b>Online payment</b>
-              <small>Card, bKash and Nagad arrive with the payment slice.</small>
+              <small>Card via Stripe secure checkout. You will be redirected to pay.</small>
             </span>
           </label>
         </div>

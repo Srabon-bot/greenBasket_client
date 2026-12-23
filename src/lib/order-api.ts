@@ -27,3 +27,32 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
   window.dispatchEvent(new Event("cart:updated"));
   return body as PlaceOrderResult;
 }
+
+export type PaymentInit = {
+  gatewayUrl: string;
+  tranId: string;
+  orderId: string;
+  amount: number;
+};
+
+/** Asks the API to open a gateway session for an unpaid online order. */
+export async function initiatePayment(orderId: string): Promise<PaymentInit> {
+  const token = await clientAccessToken();
+  if (!token) throw new Error("Please sign in to pay for this order.");
+
+  const response = await fetch(`${apiBase()}/api/payments/initiate`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ orderId }),
+  });
+  const body = (await response.json().catch(() => null)) as
+    | (PaymentInit & { error?: string })
+    | null;
+  if (!response.ok || !body?.gatewayUrl) {
+    throw new Error(body?.error || `The payment gateway could not be opened (${response.status}).`);
+  }
+  return body;
+}
