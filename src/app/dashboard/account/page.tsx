@@ -3,6 +3,7 @@ import { requireRole } from "@/lib/roles";
 import { serverGet } from "@/lib/server-request";
 import type { CustomerOverview } from "@/lib/dashboard-types";
 import { ApiError, StatCard } from "@/components/dashboard/DashShell";
+import { StatBars } from "@/components/dashboard/StatBars";
 
 export default async function AccountOverviewPage() {
   await requireRole("customer", "/dashboard/account");
@@ -23,6 +24,15 @@ export default async function AccountOverviewPage() {
           <StatCard label="Total spent" value={`৳${s.totalSpent}`} hint="delivered orders" />
         </div>
       </section>
+
+      <StatBars
+        title="Your orders by outcome"
+        rows={[
+          { label: "Pending", value: s.pendingOrders, tone: "warn" },
+          { label: "Completed", value: s.completedOrders, tone: "good" },
+          { label: "Cancelled", value: s.cancelledOrders, tone: "bad" },
+        ]}
+      />
 
       <section aria-labelledby="cust-recent">
         <div className="section-head">

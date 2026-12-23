@@ -1081,3 +1081,18 @@ header.top { padding-top: env(safe-area-inset-top, 0px); }
 @media (max-width: 760px) {
   .card-details { padding-inline: 9px; font-size: 13px; }
 }
+
+/* ---------- dashboard distribution bars ---------- */
+.stat-bars h3 { font-size: 19px; margin: 0 0 14px; }
+.sb-rows { display: grid; gap: 12px; }
+.sb-row { display: grid; grid-template-columns: 130px minmax(0, 1fr) 44px; align-items: center; gap: 14px; }
+.sb-label { font-weight: 600; font-size: 14.5px; }
+.sb-track { display: block; height: 12px; border-radius: 999px; background: var(--surface-2); border: 1.5px solid var(--line); overflow: hidden; }
+.sb-fill { display: block; height: 100%; border-radius: 999px; background: var(--info); }
+.sb-fill.tone-good { background: var(--success-text); }
+.sb-fill.tone-warn { background: var(--primary); }
+.sb-fill.tone-bad { background: var(--danger-text); }
+.sb-value { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .sb-row { grid-template-columns: 104px minmax(0, 1fr) 38px; gap: 10px; }
+}

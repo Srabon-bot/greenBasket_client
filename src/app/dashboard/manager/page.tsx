@@ -5,6 +5,7 @@ import type { ManagerOverview } from "@/lib/dashboard-types";
 import type { OrderList } from "@/lib/order-types";
 import type { Store } from "@/lib/catalog";
 import { ApiError, StatCard } from "@/components/dashboard/DashShell";
+import { StatBars } from "@/components/dashboard/StatBars";
 
 export default async function ManagerOverviewPage() {
   await requireRole("manager", "/dashboard/manager");
@@ -43,6 +44,15 @@ export default async function ManagerOverviewPage() {
           <StatCard label="Total sales" value={`৳${s.totalSales}`} hint="delivered, paid orders" />
         </div>
       </section>
+
+      <StatBars
+        title="Stock health"
+        rows={[
+          { label: "Available", value: s.availableProducts, tone: "good" },
+          { label: "Low stock", value: s.lowStockProducts, tone: "warn" },
+          { label: "Out of stock", value: s.outOfStockProducts, tone: "bad" },
+        ]}
+      />
 
       {store.ok && store.data.store ? (
         <section className="panel" aria-labelledby="mgr-store">

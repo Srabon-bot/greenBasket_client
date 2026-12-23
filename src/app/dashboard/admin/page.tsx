@@ -4,6 +4,7 @@ import { serverGet } from "@/lib/server-request";
 import type { AdminOverview } from "@/lib/dashboard-types";
 import type { OrderList } from "@/lib/order-types";
 import { ApiError, StatCard } from "@/components/dashboard/DashShell";
+import { StatBars } from "@/components/dashboard/StatBars";
 
 export default async function AdminOverviewPage() {
   await requireRole("admin", "/dashboard/admin");
@@ -30,6 +31,15 @@ export default async function AdminOverviewPage() {
           <StatCard label="Total revenue" value={`৳${s.totalRevenue}`} hint="from successful payments" tone="good" />
         </div>
       </section>
+
+      <StatBars
+        title="Orders by outcome"
+        rows={[
+          { label: "Pending", value: s.pendingOrders, tone: "warn" },
+          { label: "Delivered", value: s.deliveredOrders, tone: "good" },
+          { label: "Cancelled", value: s.cancelledOrders, tone: "bad" },
+        ]}
+      />
 
       <section aria-labelledby="admin-recent">
         <div className="section-head">
