@@ -93,9 +93,10 @@ pattern assets in `public/pattern/`.
       rate-limited server-side (15/min)
 
 Demo accounts (roles are DB rows; the API re-checks them on every request):
-`admin@greenbasket.app` (admin), `manager@greenbasket.app` (manager of the
-seeded store), `customer@greenbasket.app` (customer). Passwords are shared
-with the submission, not committed to git.
+`verify-admin@greenbasket.app` (submission admin, display name “GreenBasket
+Admin”), `admin@greenbasket.app` (owner admin), `manager@greenbasket.app`
+(manager of the seeded store), `customer@greenbasket.app` (customer).
+Passwords are shared with the submission, not committed to git.
 
 ## npm packages used
 
