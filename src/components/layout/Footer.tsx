@@ -37,6 +37,7 @@ export function Footer() {
           </nav>
           <nav aria-label="Help">
             <h3>Help</h3>
+            <Link href="/assistant">AI assistant</Link>
             <Link href="/#why">Why GreenBasket</Link>
             <Link href="/#areas">Delivery areas</Link>
           </nav>
