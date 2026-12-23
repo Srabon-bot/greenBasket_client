@@ -30,6 +30,19 @@ export function Navbar() {
   const user = session?.user;
   const initial = (user?.name || user?.email || "G").charAt(0).toUpperCase();
 
+  const role = (user as { role?: string } | undefined)?.role;
+  const isCustomer = Boolean(user) && role !== "admin" && role !== "manager";
+
+  function reopenAssistant(event: React.MouseEvent) {
+    if (pathname === "/assistant") return; // already on the full page chat
+    event.preventDefault();
+    try {
+      window.localStorage.removeItem("gb-assistant-dismissed");
+    } catch { /* ignore */ }
+    window.dispatchEvent(new Event("gb:open-assistant"));
+    (event.currentTarget as HTMLElement).closest("details")?.removeAttribute("open");
+  }
+
   async function handleLogout() {
     await signOut();
     router.push("/");
@@ -89,6 +102,7 @@ export function Navbar() {
               <>
                 <Link href="/wishlist">Wishlist</Link>
                 <Link href="/orders">My orders</Link>
+                {isCustomer ? <a href="/assistant" onClick={reopenAssistant}>AI assistant</a> : null}
                 <Link href="/dashboard">Dashboard</Link>
                 <button type="button" onClick={handleLogout}>Logout</button>
               </>
@@ -121,7 +135,7 @@ export function Navbar() {
                 <Link href="/cart">My cart</Link>
                 <Link href="/orders">My orders</Link>
                 <Link href="/wishlist">My wishlist</Link>
-                <Link href="/assistant">AI assistant</Link>
+                {isCustomer ? <Link href="/assistant" onClick={reopenAssistant}>AI assistant</Link> : null}
                 <button type="button" onClick={handleLogout}>Logout</button>
               </div>
             </details>
