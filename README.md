@@ -71,9 +71,13 @@ pattern assets in `public/pattern/`.
       public store directory + storefront pages (`/stores`)
 - [x] Accessibility/responsive pass: skip link, visible focus, aria-labelled
       controls, verified no horizontal overflow at 360/768/1440
-- [ ] Deferred by plan: online-payment UI (S6 — API callbacks ready, checkout
-      currently cash on delivery) and AI assistant UI (S7 — API ready,
-      footer link hidden until it ships)
+- [x] Online payment: Stripe Checkout from checkout, `/checkout/success`,
+      `/checkout/fail`, `/checkout/cancel` result pages that verify with the
+      API, and "Pay now" for unpaid online orders (signed server webhook
+      marks the order paid)
+- [x] AI assistant (`/assistant`, customers): grounded Gemini chat with
+      starter prompts, typing state, cited product cards and add-to-cart;
+      rate-limited server-side (15/min)
 
 Demo accounts (roles are DB rows; the API re-checks them on every request):
 `admin@greenbasket.app` (admin), `manager@greenbasket.app` (manager of the
