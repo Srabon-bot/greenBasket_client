@@ -202,6 +202,9 @@ export function AssistantWidget() {
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if ((event.target as HTMLElement).closest(".launcher-close")) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    try {
+      launcherRef.current?.setPointerCapture(event.pointerId);
+    } catch { /* pointer already gone */ }
     drag.current = {
       id: event.pointerId,
       startX: event.clientX,
@@ -218,11 +221,6 @@ export function AssistantWidget() {
     const dx = event.clientX - current.startX;
     const dy = event.clientY - current.startY;
     if (!current.moved && Math.hypot(dx, dy) < 6) return;
-    if (!current.moved) {
-      try {
-        wrapRef.current?.setPointerCapture(event.pointerId);
-      } catch { /* pointer already released */ }
-    }
     current.moved = true;
     setPos((previous) => ({ ...previous, ...clampPos(current.origX + dx, current.origY + dy) }));
   };
