@@ -128,12 +128,23 @@ export function AssistantWidget() {
       return;
     }
     const frame = window.requestAnimationFrame(() => setEntered(true));
-    const focusTimer = window.setTimeout(() => {
-      document.querySelector<HTMLTextAreaElement>(".assistant-panel textarea")?.focus();
-    }, 220);
+    // The chat body lazy-loads on first open; retry briefly until its
+    // textarea exists, without stealing focus if the user moved elsewhere.
+    let tries = 0;
+    const focusTimer = window.setInterval(() => {
+      const target = document.querySelector<HTMLTextAreaElement>(".assistant-panel textarea");
+      const active = document.activeElement;
+      if (target && (active === document.body || active === launcherRef.current)) {
+        target.focus();
+        window.clearInterval(focusTimer);
+        return;
+      }
+      tries += 1;
+      if (tries > 12) window.clearInterval(focusTimer);
+    }, 180);
     return () => {
       window.cancelAnimationFrame(frame);
-      window.clearTimeout(focusTimer);
+      window.clearInterval(focusTimer);
     };
   }, [open]);
 
