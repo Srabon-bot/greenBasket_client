@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { headers } from "next/headers";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { fetchProduct, fetchReviews, fetchStore } from "@/lib/catalog";
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
@@ -22,14 +22,18 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function ProductPage({ params }: { params: Params }) {
   const { slugOrId } = await params;
+  // Brief: signed-out visitors go to login first; after login they land
+  // back on this exact product (login honours ?next=).
+  const session = await getAuth()
+    .api.getSession({ headers: await headers() })
+    .catch(() => null);
+  if (!session) redirect(`/login?next=/shop/${slugOrId}`);
+
   const product = await fetchProduct(slugOrId);
   if (!product) notFound();
 
   const store = product.storeSlug ? await fetchStore(product.storeSlug) : null;
-  const [reviews, session] = await Promise.all([
-    fetchReviews(product.id),
-    getAuth().api.getSession({ headers: await headers() }).catch(() => null),
-  ]);
+  const reviews = await fetchReviews(product.id);
   const role = (session?.user as { role?: string } | undefined)?.role;
   const canReview = Boolean(session) && role === "customer";
   const outOfStock = product.stock <= 0;

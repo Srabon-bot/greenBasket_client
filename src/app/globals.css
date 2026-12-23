@@ -1073,3 +1073,11 @@ header.top { padding-top: env(safe-area-inset-top, 0px); }
   .assistant-panel.entered { transform: none; }
   .assistant-launcher { transition: none; }
 }
+
+/* ---------- equal-height cards: actions pinned to the bottom ---------- */
+.product-body { display: flex; flex-direction: column; flex: 1; }
+.card-actions { margin-top: auto; }
+.card-details { white-space: nowrap; }
+@media (max-width: 760px) {
+  .card-details { padding-inline: 9px; font-size: 13px; }
+}

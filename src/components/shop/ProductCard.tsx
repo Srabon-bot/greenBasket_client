@@ -48,6 +48,7 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
         <div className="card-actions">
           <AddToCartButton productId={product.id} stock={product.stock} label="Add" />
+          <Link href={href} className="btn btn-line card-details">Details</Link>
           <WishlistButton productId={product.id} productName={product.name} />
         </div>
       </div>
