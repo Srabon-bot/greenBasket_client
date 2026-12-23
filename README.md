@@ -11,6 +11,7 @@ Next.js client. The API lives in
 - **Live site:** https://greenbasket-client-nine.vercel.app
 - **Live API:** https://greenbasket-server-rho.vercel.app (`/api/health`)
 - **Server repo:** https://github.com/Srabon-bot/greenBasket_server
+- **Client repo:** https://github.com/Srabon-bot/greenBasket_client
 
 ## Design system — Bazar Raat (locked)
 
@@ -36,8 +37,10 @@ pattern assets in `public/pattern/`.
       `/register` (name, email, photo URL, live password checklist, role
       Normal User / Store Manager → back to Login), `/forgot-password`,
       `/reset-password`; Sonner toasts; safe `?next=` redirect
-- [x] Guards: cookie-level `proxy.ts` on `/dashboard`, `/cart`, `/checkout`
-      + server-authoritative session check on the dashboard page
+- [x] Guards: cookie-level `proxy.ts` on `/dashboard`, `/cart`, `/checkout`,
+      `/orders`, `/wishlist`, `/assistant` + server-authoritative session and
+      role checks on every protected page, including the login-gated product
+      detail page (signed-out visitors return via `?next=` after login)
 - [x] Google OAuth provider configured (button on login and register)
 - [x] Reset email: delivered through Resend when `RESEND_API_KEY` is set
       (otherwise the link is written to the server log). The full flow
@@ -45,7 +48,8 @@ pattern assets in `public/pattern/`.
 - [x] Shop slice: `/shop` grid with URL-driven search, filters (category,
       store, price, stock, rating), sort and pagination; empty state with
       clear-filters; skeleton and API-down error states; `/shop/[slugOrId]`
-      product detail with store panel
+      login-gated product detail with store panel, reviews and View Details
+      buttons on every card
 - [x] Cart slice: `/cart` grouped by store with per-line totals, quantity
       +/−, remove, clear, coupon apply/remove, stock clamping warnings and
       price-change notes; add-to-cart on shop cards and product detail;
@@ -71,6 +75,15 @@ pattern assets in `public/pattern/`.
       public store directory + storefront pages (`/stores`)
 - [x] Accessibility/responsive pass: skip link, visible focus, aria-labelled
       controls, verified no horizontal overflow at 360/768/1440
+- [x] Responsive design per size band: mobile (bottom tab bar, sticky
+      summaries, filter disclosure, table-to-card dashboards), tablet
+      (761-1024 compact menu nav), laptop (1280 container) and FHD
+      (1560 container, six-column grids); dashboard overviews include
+      distribution bar charts from the same dynamic stats
+- [x] Floating assistant launcher: draggable snap-to-edge button with an
+      always-visible dismiss (✕) persisted per browser, reopenable from the
+      profile/burger menus when signed in; tap opens the anchored chat
+      popup (near-full sheet on mobile) sharing the `/assistant` session
 - [x] Online payment: Stripe Checkout from checkout, `/checkout/success`,
       `/checkout/fail`, `/checkout/cancel` result pages that verify with the
       API, and "Pay now" for unpaid online orders (signed server webhook
