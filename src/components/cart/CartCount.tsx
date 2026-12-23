@@ -8,12 +8,14 @@ import { CART_UPDATED_EVENT, fetchCartCount } from "@/lib/cart-api";
 export function CartCount() {
   const { data: session } = useSession();
   const userId = session?.user?.id;
+  const role = (session?.user as { role?: string } | undefined)?.role;
   const [count, setCount] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
     async function load() {
-      const next = userId ? await fetchCartCount() : 0;
+      // The cart API is customer-only; staff roles would just spam 403s.
+      const next = userId && role !== "admin" && role !== "manager" ? await fetchCartCount() : 0;
       if (!cancelled) setCount(next);
     }
     void load();
@@ -23,7 +25,7 @@ export function CartCount() {
       cancelled = true;
       window.removeEventListener(CART_UPDATED_EVENT, onUpdate);
     };
-  }, [userId]);
+  }, [userId, role]);
 
   return (
     <span className="cart-count" aria-label={`${count} items in cart`}>
