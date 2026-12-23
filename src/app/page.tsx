@@ -133,9 +133,9 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="panel">
-            <h3>Cash at the door</h3>
+            <h3>Secure payment</h3>
             <p className="muted" style={{ margin: "6px 0 0" }}>
-              Pay the rider in cash or online — no card, no advance, cancel free before dispatch.
+              Pay by card through secure checkout or cash at your door — cancel free before dispatch.
             </p>
           </div>
         </div>

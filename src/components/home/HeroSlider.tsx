@@ -29,7 +29,7 @@ const SLIDES = [
       </>
     ),
     lead: "Live rui and rohu, seasonal fruit and leafy greens arrive each morning. Stock counts on every card are the real shelf counts.",
-    cta: { label: "Browse the catch", href: "/shop?search=fish" },
+    cta: { label: "Shop now", href: "/shop?search=fish" },
     secondary: { label: "How it works", href: "#how" },
   },
   {
@@ -41,7 +41,7 @@ const SLIDES = [
       </>
     ),
     lead: "Discounts are shown struck-through on the card, delivery fees before you pay, and the rider takes cash at your door.",
-    cta: { label: "See special offers", href: "#offers" },
+    cta: { label: "Shop now", href: "#offers" },
     secondary: { label: "Why GreenBasket", href: "#why" },
   },
 ];

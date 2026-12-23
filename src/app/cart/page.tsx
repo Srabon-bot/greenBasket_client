@@ -119,6 +119,7 @@ export default async function CartPage() {
           <h2>Summary</h2>
           <Collapsible label={<>Summary · <b>৳{cart.total}</b></>}>
             <dl className="summary-rows">
+              <div><dt>Total quantity</dt><dd>{cart.totalQuantity}</dd></div>
               <div><dt>Subtotal</dt><dd>৳{cart.subtotal}</dd></div>
               {cart.discount > 0 ? <div><dt>Discount</dt><dd className="save">−৳{cart.discount}</dd></div> : null}
               <div><dt>Delivery</dt><dd>৳{cart.deliveryFee}</dd></div>
