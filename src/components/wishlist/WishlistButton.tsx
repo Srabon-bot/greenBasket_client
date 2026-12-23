@@ -5,15 +5,24 @@ import { useRouter } from "next/navigation";
 import { Heart } from "lucide-react";
 import { toast } from "sonner";
 import { apiRequest } from "@/lib/client-api";
+import { useSession } from "@/lib/auth-client";
 import type { Product } from "@/lib/catalog";
 
 /** Heart toggle backed by the wishlist API; signed-out users go to login. */
 export function WishlistButton({ productId, productName }: { productId: string; productName: string }) {
+  const { data: session } = useSession();
+  const signedIn = Boolean(session?.user);
   const router = useRouter();
   const [wished, setWished] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
+    // Signed-out visitors never call the API (avoids 401 console spam from
+    // every card on the page); the heart just routes to login on click.
+    if (!signedIn) {
+      setWished(false);
+      return;
+    }
     let alive = true;
     apiRequest<{ items: Product[] }>("/wishlist")
       .then((data) => alive && setWished(data.items.some((item) => item.id === productId)))
@@ -21,7 +30,7 @@ export function WishlistButton({ productId, productName }: { productId: string; 
     return () => {
       alive = false;
     };
-  }, [productId]);
+  }, [productId, signedIn]);
 
   async function toggle() {
     if (busy) return;
