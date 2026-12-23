@@ -1010,3 +1010,10 @@ header.top { padding-top: env(safe-area-inset-top, 0px); }
   }
   .assistant-log { max-height: none; }
 }
+
+/* ---------- assistant answer formatting + per-message actions ---------- */
+.chat-text p { margin: 0 0 8px; }
+.chat-text p:last-child { margin-bottom: 0; }
+.chat-list { margin: 0 0 8px; padding-inline-start: 20px; display: grid; gap: 4px; }
+.chat-products-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.chat-add-all { white-space: nowrap; }

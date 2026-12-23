@@ -6,6 +6,8 @@ import { toast } from "sonner";
 import { STARTER_PROMPTS, sendAssistantMessage } from "@/lib/assistant";
 import type { Product } from "@/lib/catalog";
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
+import { AnswerText } from "@/components/assistant/AnswerText";
+import { addToCart } from "@/lib/cart-api";
 
 type Message = {
   id: number;
@@ -59,10 +61,28 @@ export function AssistantChat() {
     inputRef.current?.focus();
   }
 
-  const suggestedTotal = messages
-    .filter((m) => m.role === "assistant" && m.products)
-    .flatMap((m) => m.products!)
-    .reduce((sum, product) => sum + product.finalPrice, 0);
+  const [addingAll, setAddingAll] = useState<string | null>(null);
+
+  async function addAll(message: Message) {
+    if (!message.products || addingAll) return;
+    setAddingAll(String(message.id));
+    let added = 0;
+    try {
+      for (const product of message.products) {
+        if (product.stock > 0) {
+          await addToCart(product.id);
+          added += 1;
+        }
+      }
+      toast.success(added > 0 ? `${added} item${added === 1 ? "" : "s"} added to your basket` : "Nothing could be added");
+    } catch (error) {
+      toast.error("Could not add everything", {
+        description: error instanceof Error ? error.message : "Some items may already be in your cart.",
+      });
+    } finally {
+      setAddingAll(null);
+    }
+  }
 
   return (
     <section className="assistant-shell" aria-label="Grocery assistant chat">
@@ -83,7 +103,7 @@ export function AssistantChat() {
         {messages.map((message) => (
           <article key={message.id} className={`chat-msg from-${message.role}`}>
             <p className="chat-role">{message.role === "user" ? "You" : message.role === "assistant" ? "GreenBasket assistant" : "Problem"}</p>
-            <p className="chat-text">{message.text}</p>
+            {message.role === "assistant" ? <div className="chat-text"><AnswerText text={message.text} /></div> : <p className="chat-text">{message.text}</p>}
             {message.products && message.products.length > 0 ? (
               <ul className="chat-products" aria-label="Recommended products">
                 {message.products.map((product) => (
@@ -106,6 +126,22 @@ export function AssistantChat() {
                 ))}
               </ul>
             ) : null}
+            {message.products && message.products.length > 0 ? (
+              <div className="chat-products-foot">
+                <span className="muted small">
+                  These {message.products.length} item{message.products.length === 1 ? "" : "s"} · ৳
+                  {message.products.reduce((sum, p) => sum + p.finalPrice, 0).toFixed(0)}
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-line btn-xs chat-add-all"
+                  onClick={() => addAll(message)}
+                  disabled={addingAll !== null}
+                >
+                  {addingAll === String(message.id) ? "Adding…" : "Add all to cart"}
+                </button>
+              </div>
+            ) : null}
           </article>
         ))}
 
@@ -116,13 +152,6 @@ export function AssistantChat() {
           </p>
         ) : null}
       </div>
-
-      {suggestedTotal > 0 ? (
-        <p className="assistant-total muted small">
-          Suggested items total <b>৳{suggestedTotal.toFixed(0)}</b> at catalogue prices · {" "}
-          <Link href="/shop">browse the shop</Link>
-        </p>
-      ) : null}
 
       <form
         className="assistant-composer"
