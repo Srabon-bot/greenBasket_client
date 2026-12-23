@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "@/components/providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { AssistantWidget } from "@/components/assistant/AssistantWidget";
 
 const balooDa2 = Baloo_Da_2({
   subsets: ["bengali", "latin"],
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </div>
           <Footer />
+          <AssistantWidget />
         </Providers>
       </body>
     </html>
