@@ -826,6 +826,10 @@ function translatePattern(trimmed: string): string | null {
   if (m) return `· ${bnNum(m[1])}টি পণ্য`;
   m = /^Save (.+) to wishlist$/.exec(trimmed);
   if (m) return `${BN[m[1]] ?? m[1]} উইশলিস্টে সেভ করুন`;
+  m = /^· Delivery ৳([\d০-৯]+)$/.exec(trimmed);
+  if (m) return `· ডেলিভারি ৳${bnNum(m[1])}`;
+  m = /^\(free over ৳([\d০-৯]+)\)$/.exec(trimmed);
+  if (m) return `(৳${bnNum(m[1])}-এর বেশি অর্ডারে ফ্রি)`;
   m = /^([\d০-৯]+) items? in cart$/.exec(trimmed);
   if (m) return `${bnNum(m[1])}টি পণ্য কার্টে`;
   return null;
