@@ -731,6 +731,93 @@ export const BN: Record<string, string> = {
   "Order records are kept for the store's accounting while the marketplace runs. You can update your profile details at any time from your dashboard. To ask for a copy or deletion of your account data, email us.": "মার্কেটপ্লেস চালু থাকাকালীন স্টোরের হিসাবরক্ষণের জন্য অর্ডারের রেকর্ড রাখা হয়। আপনি যেকোনো সময় ড্যাশবোর্ড থেকে প্রোফাইলের তথ্য হালনাগাদ করতে পারেন। আপনার অ্যাকাউন্টের তথ্যের কপি বা মুছে ফেলার অনুরোধ জানাতে আমাদের ইমেইল করুন।",
   "Questions about this policy or your data:": "এই নীতিমালা বা আপনার তথ্য সম্পর্কে প্রশ্ন থাকলে:",
   "you give at registration or sign-in: name, email address, password (stored only as a secure hash), optional photo URL, phone number and delivery address. Google sign-in shares your name, email and profile picture with us.": "নিবন্ধন বা সাইন-ইনের সময় আপনি দেওয়া তথ্য: নাম, ইমেইল ঠিকানা, পাসওয়ার্ড (শুধু নিরাপদ হ্যাশ হিসেবে সংরক্ষিত), ঐচ্ছিক ছবির লিংক, ফোন নম্বর ও ডেলিভারি ঠিকানা। গুগল সাইন-ইনে আপনার নাম, ইমেইল ও প্রোফাইল ছবি আমাদের সাথে শেয়ার হয়।",
+
+  // toasts and status messages
+  "Account created": "অ্যাকাউন্ট তৈরি হয়েছে",
+  "Added to your basket": "আপনার ঝুড়িতে যোগ হয়েছে",
+  "At least 6 characters, with one uppercase and one lowercase letter.": "কমপক্ষে ৬ অক্ষর, একটি বড় হাতের ও একটি ছোট হাতের অক্ষরসহ।",
+  "Cart cleared": "কার্ট খালি হয়েছে",
+  "Cart update failed": "কার্ট হালনাগাদ হয়নি",
+  "Category added": "ক্যাটাগরি যোগ হয়েছে",
+  "Category deleted": "ক্যাটাগরি মুছে ফেলা হয়েছে",
+  "Category updated": "ক্যাটাগরি হালনাগাদ হয়েছে",
+  "Could not add category": "ক্যাটাগরি যোগ করা যায়নি",
+  "Could not add everything": "সবকিছু যোগ করা যায়নি",
+  "Could not add the recipe": "রেসিপি যোগ করা যায়নি",
+  "Could not add this list": "এই লিস্ট যোগ করা যায়নি",
+  "Could not add to cart": "কার্টে যোগ করা যায়নি",
+  "Could not add your usuals": "আপনার সাধারণ পণ্য যোগ করা যায়নি",
+  "Could not cancel order": "অর্ডার বাতিল করা যায়নি",
+  "Could not change status": "স্ট্যাটাস বদলানো যায়নি",
+  "Could not clear the cart": "কার্ট খালি করা যায়নি",
+  "Could not deactivate store": "স্টোর নিষ্ক্রিয় করা যায়নি",
+  "Could not delete category": "ক্যাটাগরি মোছা যায়নি",
+  "Could not delete coupon": "কুপন মোছা যায়নি",
+  "Could not delete product": "পণ্য মোছা যায়নি",
+  "Could not delete this list": "এই লিস্ট মোছা যায়নি",
+  "Could not open the payment page": "পেমেন্ট পৃষ্ঠা খোলা যায়নি",
+  "Could not post review": "রিভিউ দেওয়া যায়নি",
+  "Could not rebuild this order": "এই অর্ডার আবার তৈরি করা যায়নি",
+  "Could not remove coupon": "কুপন সরানো যায়নি",
+  "Could not reopen the payment page": "পেমেন্ট পৃষ্ঠা আবার খোলা যায়নি",
+  "Could not request a reset": "রিসেট অনুরোধ করা যায়নি",
+  "Could not reset password": "পাসওয়ার্ড রিসেট করা যায়নি",
+  "Could not save this list": "এই লিস্ট সেভ করা যায়নি",
+  "Could not update category": "ক্যাটাগরি হালনাগাদ হয়নি",
+  "Could not update profile": "প্রোফাইল হালনাগাদ হয়নি",
+  "Could not update store": "স্টোর হালনাগাদ হয়নি",
+  "Could not update wishlist": "উইশলিস্ট হালনাগাদ হয়নি",
+  "Coupon code must be 3-32 letters, numbers, - or _": "কুপন কোড ৩–৩২ অক্ষরের হতে হবে: অক্ষর, সংখ্যা, - বা _",
+  "Coupon created": "কুপন তৈরি হয়েছে",
+  "Coupon deleted": "কুপন মুছে ফেলা হয়েছে",
+  "Coupon not applied": "কুপন প্রয়োগ হয়নি",
+  "Coupon removed": "কুপন সরানো হয়েছে",
+  "Coupon updated": "কুপন হালনাগাদ হয়েছে",
+  "Enter both your email and password.": "আপনার ইমেইল ও পাসওয়ার্ড দুটোই দিন।",
+  "Enter the email address on your account.": "আপনার অ্যাকাউন্টের ইমেইল ঠিকানা দিন।",
+  "Flat coupons need an amount.": "ফ্ল্যাট কুপনে একটি পরিমাণ প্রয়োজন।",
+  "Give your list a name first.": "আগে লিস্টের একটি নাম দিন।",
+  "Google sign-in failed": "গুগল সাইন-ইন ব্যর্থ হয়েছে",
+  "Google sign-in unavailable": "গুগল সাইন-ইন এখন উপলব্ধ নয়",
+  "Log in with your new password.": "নতুন পাসওয়ার্ড দিয়ে লগইন করুন।",
+  "Name must be at least 2 characters.": "নাম কমপক্ষে ২ অক্ষরের হতে হবে।",
+  "Nothing could be added": "কিছুই যোগ করা যায়নি",
+  "Order cancelled": "অর্ডার বাতিল হয়েছে",
+  "Order not placed": "অর্ডার দেওয়া হয়নি",
+  "Order rebuilt in your basket": "আপনার ঝুড়িতে অর্ডার আবার তৈরি হয়েছে",
+  "Order saved, but the gateway did not open": "অর্ডার সংরক্ষিত হয়েছে, কিন্তু গেটওয়ে খোলেনি",
+  "Password does not meet the rules": "পাসওয়ার্ড নিয়ম পূরণ করে না",
+  "Password does not meet the rules.": "পাসওয়ার্ড নিয়ম পূরণ করে না।",
+  "Password updated": "পাসওয়ার্ড হালনাগাদ হয়েছে",
+  "Percent coupons need a percentage value.": "শতাংশ কুপনে শতাংশের মান প্রয়োজন।",
+  "Photo URL must start with http(s)://": "ছবির লিংক http(s):// দিয়ে শুরু হতে হবে",
+  "Photo URL must start with http:// or https://": "ছবির লিংক http:// বা https:// দিয়ে শুরু হতে হবে",
+  "Please log in with your new account.": "নতুন অ্যাকাউন্ট দিয়ে লগইন করুন।",
+  "Product added": "পণ্য যোগ হয়েছে",
+  "Product deleted": "পণ্য মুছে ফেলা হয়েছে",
+  "Product updated": "পণ্য হালনাগাদ হয়েছে",
+  "Profile updated": "প্রোফাইল হালনাগাদ হয়েছে",
+  "Registration error": "নিবন্ধন ত্রুটি",
+  "Registration failed": "নিবন্ধন ব্যর্থ হয়েছে",
+  "Reset failed": "রিসেট ব্যর্থ হয়েছে",
+  "Reset request failed": "রিসেট অনুরোধ ব্যর্থ হয়েছে",
+  "Review posted — thank you!": "রিভিউ পোস্ট হয়েছে — ধন্যবাদ!",
+  "Sign in error": "সাইন-ইন ত্রুটি",
+  "Sign in failed": "সাইন-ইন ব্যর্থ হয়েছে",
+  "Sign in to add items to your cart.": "কার্টে পণ্য যোগ করতে সাইন ইন করুন।",
+  "Some ingredients were skipped": "কিছু উপাদান বাদ দেওয়া হয়েছে",
+  "Status not updated": "স্ট্যাটাস হালনাগাদ হয়নি",
+  "Store created": "স্টোর তৈরি হয়েছে",
+  "Store deactivated": "স্টোর নিষ্ক্রিয় করা হয়েছে",
+  "Store name must be at least 2 characters.": "স্টোরের নাম কমপক্ষে ২ অক্ষরের হতে হবে।",
+  "Store updated": "স্টোর হালনাগাদ হয়েছে",
+  "The assistant could not answer": "সহায়ক উত্তর দিতে পারেনি",
+  "These ingredients are currently unavailable or out of stock.": "এই উপাদানগুলো এই মুহূর্তে পাওয়া যাচ্ছে না বা স্টকে নেই।",
+  "These items are currently unavailable or out of stock.": "এই পণ্যগুলো এই মুহূর্তে পাওয়া যাচ্ছে না বা স্টকে নেই।",
+  "This reset link is missing its token. Request a new one.": "এই রিসেট লিংকে টোকেন নেই। নতুন একটি অনুরোধ করুন।",
+  "Usual basket added": "সাধারণ ঝুড়ি যোগ হয়েছে",
+  "Welcome back!": "আবার স্বাগতম!",
+  "Your usual items are currently unavailable or out of stock.": "আপনার সাধারণ পণ্যগুলো এই মুহূর্তে পাওয়া যাচ্ছে না বা স্টকে নেই।",
 };
 
 const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
@@ -830,6 +917,26 @@ function translatePattern(trimmed: string): string | null {
   if (m) return `· ডেলিভারি ৳${bnNum(m[1])}`;
   m = /^\(free over ৳([\d০-৯]+)\)$/.exec(trimmed);
   if (m) return `(৳${bnNum(m[1])}-এর বেশি অর্ডারে ফ্রি)`;
+  m = /^Removed (.+) from wishlist$/.exec(trimmed);
+  if (m) return `${BN[m[1]] ?? m[1]} উইশলিস্ট থেকে সরানো হয়েছে`;
+  m = /^Saved “(.+)”$/.exec(trimmed);
+  if (m) return `“${m[1]}” সেভ হয়েছে`;
+  m = /^Deleted “(.+)”$/.exec(trimmed);
+  if (m) return `“${m[1]}” মুছে ফেলা হয়েছে`;
+  m = /^“(.+)” added to your basket$/.exec(trimmed);
+  if (m) return `“${m[1]}” আপনার ঝুড়িতে যোগ হয়েছে`;
+  m = /^“(.+)” ingredients added$/.exec(trimmed);
+  if (m) return `“${m[1]}” এর উপাদান যোগ হয়েছে`;
+  m = /^Coupon (.+) applied$/.exec(trimmed);
+  if (m) return `কুপন ${m[1]} প্রয়োগ হয়েছে`;
+  m = /^(\d+) items? added to your basket$/.exec(trimmed);
+  if (m) return `${bnNum(m[1])}টি পণ্য আপনার ঝুড়িতে যোগ হয়েছে`;
+  m = /^(\d+) items? saved from your basket\.$/.exec(trimmed);
+  if (m) return `আপনার ঝুড়ি থেকে ${bnNum(m[1])}টি পণ্য সেভ হয়েছে।`;
+  m = /^Order (.+)$/.exec(trimmed);
+  if (m) return `অর্ডার ${m[1]}`;
+  m = /^(.+) → (.+)$/.exec(trimmed);
+  if (m && BN[m[2]]) return `${m[1]} → ${BN[m[2]]}`;
   m = /^([\d০-৯]+) items? in cart$/.exec(trimmed);
   if (m) return `${bnNum(m[1])}টি পণ্য কার্টে`;
   return null;
