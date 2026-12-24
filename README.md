@@ -3,9 +3,10 @@
 **GreenBasket — Smart Grocery Marketplace & Delivery System** (Assignment 10, Category 07)
 
 The storefront for GreenBasket: customers browse Dhaka grocery stores, fill a
-basket, check out cash-on-delivery or online, and track their orders; store
-managers run their assigned store; admins run the platform. This repo is the
-Next.js client. The API lives in
+basket, check out cash-on-delivery or online, track their orders, plan meals
+with shoppable recipes and reorder their usual bazar items; store managers run
+their assigned store; admins run the platform. This repo is the Next.js client.
+The API lives in
 [greenBasket_server](https://github.com/Srabon-bot/greenBasket_server).
 
 - **Live site:** https://greenbasket-client-nine.vercel.app
@@ -92,6 +93,19 @@ pattern assets in `public/pattern/`.
       starter prompts, typing state, cited product cards and add-to-cart;
       rate-limited server-side (15/min)
 
+- [x] **Buy Again + Saved Bazar Lists**: `buy-again` rail on the account page
+      from real order history, one-tap reorder from an order, and named saved
+      lists (`/lists`) that can be filled from the cart and added back later
+- [x] **Delivery slots with capacity**: checkout window picker fed by
+      `GET /api/delivery-slots` (only windows every store in the basket can
+      take; sold-out windows hidden), slot printed on customer/manager/admin
+      order views, reserved on placement and released on cancel
+- [x] **Shoppable Recipes**: `/recipes` with 6 Bangladeshi recipes mapped to
+      real catalogue products, a servings scaler and tolerant "Add all
+      ingredients" that skips unavailable or out-of-stock items
+- [x] **Local verified product images**: 138 product photos served from
+      `public/images/products/` via a `LOCAL_IMAGES` map in the seed (no
+      third-party image dependency for the catalogue)
 - [x] **English ⇄ Bangla language toggle**: icon-pill button beside the
       theme toggle switches the whole customer-facing UI between English
       and Bangla (navbar, hero, shop, product cards, filters, cart,
@@ -105,6 +119,27 @@ pattern assets in `public/pattern/`.
       `Hind_Siliguri` Bengali subsets are already loaded)
 - [x] Theme toggle is icon-only (moon/sun), matching the pill shape and
       38px height of the language and cart controls
+
+## Extra features beyond the brief (and why)
+
+These were added after the mandatory scope to make the project stronger in a
+real grocery workflow and in interviews:
+
+1. **Buy Again + Saved Bazar Lists — retention.** Grocery is a repeat-purchase
+   business, so the account page surfaces items bought before (frequency and
+   usual quantity from order history), offers one-tap reorder and lets a
+   customer save a basket as a named list such as "Friday Bazar".
+2. **Delivery Slots with per-store capacity — the local checkout expectation.**
+   Dhaka grocery shoppers expect time windows, so checkout shows real
+   capacity-limited slots, reserves the slot atomically on order placement and
+   releases it on cancellation (no hardcoded availability).
+3. **Shoppable Recipes (Recipe-to-Cart) — meal inspiration to basket.** Six
+   curated Bangladeshi recipes are mapped to actual catalogue slugs with a
+   servings scaler and one "Add all ingredients" action, turning meal planning
+   into a cart instead of a separate manual search.
+4. **English ⇄ Bangla switch — language accessibility.** A persisted EN/BN
+   toggle translates the customer-facing UI and all 138 product names so the
+   storefront is usable by local shoppers in their own language.
 
 Demo accounts (roles are DB rows; the API re-checks them on every request):
 `verify-admin@greenbasket.app` (submission admin, display name “GreenBasket
