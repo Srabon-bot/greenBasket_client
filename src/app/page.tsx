@@ -73,7 +73,7 @@ export default async function HomePage() {
         <section className="home-section" id="offers" aria-labelledby="offers-title">
           <div className="section-head">
             <h2 id="offers-title">Today's special offers</h2>
-            <Link href="/shop" className="auth-link">All bargains →</Link>
+            <Link href="/shop" className="btn btn-solid">Shop now</Link>
           </div>
           <Reveal>
           <div className="product-grid offers-rail cols-4">

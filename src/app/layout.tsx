@@ -5,6 +5,7 @@ import { Providers } from "@/components/providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { AssistantWidget } from "@/components/assistant/AssistantWidget";
+import { InitialLoader } from "@/components/layout/InitialLoader";
 
 const balooDa2 = Baloo_Da_2({
   subsets: ["bengali", "latin"],
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <Providers>
+          <InitialLoader />
           <a className="skip-link" href="#main-content">
             Skip to main content
           </a>

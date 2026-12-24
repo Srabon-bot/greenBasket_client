@@ -108,7 +108,7 @@ export type Category = {
 /** Legal order statuses and the only legal forward moves (mirrors the API). */
 export const ORDER_STATUS_LABELS: Record<string, string> = {
   pending: "Pending",
-  confirmed: "Confirmed",
+  confirmed: "Processing",
   ready_for_delivery: "Ready for delivery",
   out_for_delivery: "Out for delivery",
   delivered: "Delivered",

@@ -16,7 +16,7 @@ export function DashShell({
   children: ReactNode;
 }) {
   return (
-    <main className="page wrap dash-page">
+    <main className="page dash-page dash-page-full">
       <header className="dash-head">
         <p className="sign-kicker">GreenBasket dashboard</p>
         <h1>{title}</h1>
