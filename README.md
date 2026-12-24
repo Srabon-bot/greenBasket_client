@@ -24,15 +24,6 @@ GreenBasket is a two-sided grocery marketplace. Customers shop the catalogue of 
 - **Live API:** <https://greenbasket-server-rho.vercel.app> (`/api/health`)
 - **Design system:** Bazar Raat — night-market indigo and marigold by default, morning-market jute paper as light theme; flat colour, measured WCAG AA pairs, Motion with reduced-motion support, purposeful Bangladeshi pattern accents.
 
-## Extra Features
-
-Added beyond the brief to strengthen the product workflow:
-
-- **Buy Again + Saved Bazar Lists** — *retention.* Surfaces usual quantities from real order history, one-tap reorder, and named reusable baskets saved from the cart.
-- **Delivery Slots with per-store capacity** — *local checkout expectation.* Capacity-limited windows in checkout that are reserved atomically on order placement and released on cancellation or expiry.
-- **Shoppable Recipes (Recipe-to-Cart)** — *meal inspiration to basket.* Six Bangladeshi recipes mapped to real catalogue products with a servings scaler and tolerant "Add all ingredients".
-- **English ⇄ Bangla switch** — *language accessibility.* A persisted toggle translates the customer-facing UI and all 138 product names with Bangla-tuned typography.
-
 ## Key Features
 
 - **Marketplace & catalogue** — 138-product Bangladesh bazar catalogue with search, category/store/price/stock/rating filters, sorting, facets and pagination.
@@ -42,6 +33,15 @@ Added beyond the brief to strengthen the product workflow:
 - **RBAC dashboards** — customer, store manager and admin workspaces with dynamic statistics, product CRUD, coupon/category/store management and charts.
 - **Bonuses & polish** — wishlist, purchase-only reviews, coupons, public storefronts, skeleton/error/404/empty states, local verified product images, responsive across mobile to FHD.
 - **Auth & security** — Better Auth (email/password, Google OAuth, Resend reset), safe `?next=` redirects, server-authoritative route guards.
+
+## Extra Features
+
+Added beyond the brief to strengthen the product workflow:
+
+- **Buy Again + Saved Bazar Lists** — *retention.* Surfaces usual quantities from real order history, one-tap reorder, and named reusable baskets saved from the cart.
+- **Delivery Slots with per-store capacity** — *local checkout expectation.* Capacity-limited windows in checkout that are reserved atomically on order placement and released on cancellation or expiry.
+- **Shoppable Recipes (Recipe-to-Cart)** — *meal inspiration to basket.* Six Bangladeshi recipes mapped to real catalogue products with a servings scaler and tolerant "Add all ingredients".
+- **English ⇄ Bangla switch** — *language accessibility.* A persisted toggle translates the customer-facing UI and all 138 product names with Bangla-tuned typography.
 
 ## Tech Stack
 
