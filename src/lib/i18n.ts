@@ -382,6 +382,355 @@ export const BN: Record<string, string> = {
   "Vermicelli": "সেমাই",
   "Watermelon (Whole)": "তরমুজ (আস্ত)",
   "Whole Wheat Atta": "হোল হুইট আটা",
+
+  // full-site interface strings
+  "Account details": "অ্যাকাউন্টের তথ্য",
+  "Action": "অ্যাকশন",
+  "Actions": "অ্যাকশন",
+  "Active": "সক্রিয়",
+  "Inactive": "নিষ্ক্রিয়",
+  "Add a category": "ক্যাটাগরি যোগ করুন",
+  "Add a product": "পণ্য যোগ করুন",
+  "Add all to basket": "সব ঝুড়িতে যোগ করুন",
+  "Add all ingredients": "সব উপাদান যোগ করুন",
+  "Add usual basket": "সাধারণ ঝুড়ি যোগ করুন",
+  "Address": "ঠিকানা",
+  "Admin": "অ্যাডমিন",
+  "Admin profile": "অ্যাডমিন প্রোফাইল",
+  "All": "সব",
+  "All orders": "সব অর্ডার",
+  "All orders →": "সব অর্ডার →",
+  "All payment statuses": "সব পেমেন্ট স্ট্যাটাস",
+  "All statuses": "সব স্ট্যাটাস",
+  "Amount": "পরিমাণ",
+  "Amount (৳)": "পরিমাণ (৳)",
+  "Answers from the live catalogue": "লাইভ ক্যাটালগ থেকে উত্তর",
+  "Archived": "আর্কাইভ করা",
+  "Area": "এলাকা",
+  "Ask an administrator to assign you a store before you": "পণ্য বা অর্ডার পরিচালনার আগে অ্যাডমিনকে আপনার স্টোর বরাদ্দ করতে বলুন",
+  "can manage products or orders.": "যাতে আপনি পণ্য বা অর্ডার পরিচালনা করতে পারেন।",
+  "Ask the bazar": "বাজারে জিজ্ঞাসা করুন",
+  "Assign store manager": "স্টোর ম্যানেজার নিয়োগ করুন",
+  "Assistant is thinking": "সহায়ক ভাবছে",
+  "Available": "উপলব্ধ",
+  "Back home": "হোমে ফিরুন",
+  "Back to home": "হোমে ফিরুন",
+  "Back to login": "লগইনে ফিরুন",
+  "Breadcrumb": "ব্রেডক্রাম্ব",
+  "Buy again": "আবার কিনুন",
+  "Cancel": "বাতিল",
+  "Cancelled": "বাতিল হয়েছে",
+  "Cart items": "কার্টের পণ্য",
+  "Categories": "ক্যাটাগরি",
+  "Checking the board…": "বোর্ড দেখা হচ্ছে…",
+  "Checking your orders…": "আপনার অর্ডার দেখা হচ্ছে…",
+  "Checkout could not load.": "চেকআউট লোড হয়নি।",
+  "Choose a category": "ক্যাটাগরি বেছে নিন",
+  "Choose a password you have not used before.": "আগে ব্যবহার করেননি এমন পাসওয়ার্ড বেছে নিন।",
+  "Clear": "মুছুন",
+  "Clear search": "সার্চ মুছুন",
+  "Close chat": "চ্যাট বন্ধ করুন",
+  "Code": "কোড",
+  "Comment (optional)": "মন্তব্য (ঐচ্ছিক)",
+  "Completed": "সম্পন্ন",
+  "Completed orders": "সম্পন্ন অর্ডার",
+  "Confirming with the payment gateway…": "পেমেন্ট গেটওয়ের সাথে নিশ্চিত করা হচ্ছে…",
+  "Contact": "যোগাযোগ",
+  "Conversation": "কথোপকথন",
+  "Coupons": "কুপন",
+  "Curated meals": "বাছাই করা রেসিপি",
+  "Customer": "কাস্টমার",
+  "Date": "তারিখ",
+  "Deactivate": "নিষ্ক্রিয় করুন",
+  "Delete": "মুছুন",
+  "Delivered orders": "ডেলিভারি হওয়া অর্ডার",
+  "Delivery fee (৳)": "ডেলিভারি ফি (৳)",
+  "Description": "বর্ণনা",
+  "Discount price (৳)": "ছাড়ের দাম (৳)",
+  "Edit": "এডিট",
+  "Ends": "শেষ",
+  "Ends at": "শেষ সময়",
+  "Enter your account email and we will send a link to set a new password.": "আপনার অ্যাকাউন্টের ইমেইল দিন, নতুন পাসওয়ার্ড সেট করার লিংক পাঠাব।",
+  "Every order, split by the store that packed it.": "প্রতিটি অর্ডার, যে স্টোর প্যাক করেছে সেই অনুযায়ী ভাগ করা।",
+  "Everything else in the shop still works.": "দোকানের বাকি সবকিছু এখনও কাজ করছে।",
+  "Filter": "ফিল্টার",
+  "Filter by payment status": "পেমেন্ট স্ট্যাটাস অনুযায়ী ফিল্টার",
+  "Filter by status": "স্ট্যাটাস অনুযায়ী ফিল্টার",
+  "Filter in shop →": "দোকানে ফিল্টার করুন →",
+  "Flat amount off": "নির্দিষ্ট টাকা ছাড়",
+  "Forgot your password?": "পাসওয়ার্ড ভুলে গেছেন?",
+  "Free delivery over (৳)": "এই টাকার বেশি অর্ডারে ফ্রি ডেলিভারি (৳)",
+  "Gateway": "গেটওয়ে",
+  "Google": "গুগল",
+  "GreenBasket — Smart Grocery Marketplace. Last updated: 21 December 2026.": "গ্রিনবাস্কেট — স্মার্ট মুদি মার্কেটপ্লেস। সর্বশেষ হালনাগাদ: ২১ ডিসেম্বর ২০২৬।",
+  "GreenBasket dashboard": "গ্রিনবাস্কেট ড্যাশবোর্ড",
+  "Grocery assistant": "মুদি সহায়ক",
+  "Grocery assistant chat": "মুদি সহায়ক চ্যাট",
+  "Hide assistant button": "সহায়ক বোতাম লুকান",
+  "History": "ইতিহাস",
+  "How was the quality and freshness?": "গুণ ও সতেজতা কেমন ছিল?",
+  "Image URL": "ছবির লিংক",
+  "Incoming orders": "আসা অর্ডার",
+  "Items": "পণ্যসমূহ",
+  "Keep me signed in": "আমাকে সাইন ইন রাখুন",
+  "Keep shopping": "কেনাকাটা চালিয়ে যান",
+  "Limits": "সীমা",
+  "List name": "লিস্টের নাম",
+  "Loading": "লোড হচ্ছে",
+  "Loading GreenBasket": "গ্রিনবাস্কেট লোড হচ্ছে",
+  "Loading checkout": "চেকআউট লোড হচ্ছে",
+  "Loading dashboard": "ড্যাশবোর্ড লোড হচ্ছে",
+  "Loading the shop": "দোকান লোড হচ্ছে",
+  "Loading your cart": "আপনার কার্ট লোড হচ্ছে",
+  "Loading your orders": "আপনার অর্ডার লোড হচ্ছে",
+  "Low stock": "কম স্টক",
+  "Low stock alert at": "কম স্টকের সতর্কতা",
+  "Manage store →": "স্টোর পরিচালনা করুন →",
+  "Manager": "ম্যানেজার",
+  "Manager pages": "ম্যানেজার পৃষ্ঠা",
+  "Manager profile": "ম্যানেজার প্রোফাইল",
+  "Marketplace at a glance": "এক নজরে মার্কেটপ্লেস",
+  "Max discount cap (৳)": "সর্বোচ্চ ছাড়ের সীমা (৳)",
+  "Method": "পদ্ধতি",
+  "Min spend": "সর্বনিম্ন খরচ",
+  "Minimum spend (৳)": "সর্বনিম্ন খরচ (৳)",
+  "Move to": "সরান",
+  "My products": "আমার পণ্য",
+  "My store": "আমার স্টোর",
+  "Name or email…": "নাম বা ইমেইল…",
+  "New chat": "নতুন চ্যাট",
+  "New coupon": "নতুন কুপন",
+  "New password": "নতুন পাসওয়ার্ড",
+  "New store": "নতুন স্টোর",
+  "Next →": "পরবর্তী →",
+  "No coupons yet.": "এখনো কোনো কুপন নেই।",
+  "No delivery details on this order.": "এই অর্ডারে ডেলিভারির তথ্য নেই।",
+  "No end": "শেষ নেই",
+  "No further steps": "আর কোনো ধাপ নেই",
+  "No manager yet": "এখনো ম্যানেজার নেই",
+  "No orders for this store yet. New orders will appear here.": "এই স্টোরে এখনো কোনো অর্ডার নেই। নতুন অর্ডার এখানে দেখা যাবে।",
+  "No orders in the marketplace yet.": "মার্কেটপ্লেসে এখনো কোনো অর্ডার নেই।",
+  "No orders match this filter.": "এই ফিল্টারে কোনো অর্ডার মেলেনি।",
+  "No orders match. New orders from your store appear here.": "কোনো অর্ডার মেলেনি। আপনার স্টোরের নতুন অর্ডার এখানে দেখা যাবে।",
+  "No orders yet": "এখনো কোনো অর্ডার নেই",
+  "No orders yet.": "এখনো কোনো অর্ডার নেই।",
+  "No products are listed from this store right now — check back after the morning delivery.": "এই স্টোর থেকে এই মুহূর্তে কোনো পণ্য নেই — সকালের ডেলিভারির পর আবার দেখুন।",
+  "No reviews yet — buyers who order this product can be the first to rate it.": "এখনো কোনো রিভিউ নেই — এই পণ্য কেনা ক্রেতারাই প্রথম রেটিং দিতে পারবেন।",
+  "No store assigned yet.": "এখনো কোনো স্টোর বরাদ্দ নেই।",
+  "No store is assigned to your account yet. Ask an administrator to assign one.": "আপনার অ্যাকাউন্টে এখনো কোনো স্টোর বরাদ্দ নেই। অ্যাডমিনকে বরাদ্দ করতে বলুন।",
+  "No store managers found.": "কোনো স্টোর ম্যানেজার পাওয়া যায়নি।",
+  "No stores yet. Create the first one.": "এখনো কোনো স্টোর নেই। প্রথমটি তৈরি করুন।",
+  "Normal User": "সাধারণ ব্যবহারকারী",
+  "Nothing saved yet": "এখনো কিছু সেভ করা হয়নি",
+  "Opening the bazar…": "বাজার খুলছে…",
+  "Order": "অর্ডার",
+  "Order number or customer…": "অর্ডার নম্বর বা কাস্টমার…",
+  "Order this product first — reviews are tied to a real purchase so they stay trustworthy.": "আগে এই পণ্যটি অর্ডার করুন — রিভিউ আসল ক্রয়ের সাথে যুক্ত থাকে, তাই বিশ্বাসযোগ্য থাকে।",
+  "Orders by outcome": "ফলাফল অনুযায়ী অর্ডার",
+  "Our stores": "আমাদের স্টোর",
+  "Paid at": "পরিশোধের সময়",
+  "Payment status": "পেমেন্ট স্ট্যাটাস",
+  "Payment transactions": "পেমেন্ট লেনদেন",
+  "Payments": "পেমেন্ট",
+  "Pending": "অপেক্ষমাণ",
+  "Pending orders": "অপেক্ষমাণ অর্ডার",
+  "Per-user limit": "প্রতি ব্যবহারকারীর সীমা",
+  "Percent (%)": "শতাংশ (%)",
+  "Percent off": "শতাংশ ছাড়",
+  "Price": "দাম",
+  "Price (৳)": "দাম (৳)",
+  "Privacy Policy": "গোপনীয়তা নীতি",
+  "Product": "পণ্য",
+  "Product name": "পণ্যের নাম",
+  "Product pages": "পণ্যের পৃষ্ঠা",
+  "Product preview": "পণ্যের প্রিভিউ",
+  "Products": "পণ্য",
+  "Promise": "প্রতিশ্রুতি",
+  "Recent orders": "সাম্প্রতিক অর্ডার",
+  "Recommended products": "প্রস্তাবিত পণ্য",
+  "Remembered it?": "মনে পড়েছে?",
+  "Request a new link": "নতুন লিংক চান",
+  "Retention and your choices": "তথ্য রাখা ও আপনার পছন্দ",
+  "Reusable baskets for your weekly shop — rebuild any list at current prices and stock.": "সাপ্তাহিক কেনাকাটার জন্য পুনর্ব্যবহারযোগ্য ঝুড়ি — বর্তমান দাম ও স্টকে যেকোনো লিস্ট আবার তৈরি করুন।",
+  "SSLCommerz": "এসএসএলকমার্স",
+  "Save": "সেভ করুন",
+  "Save your current basket": "আপনার বর্তমান ঝুড়ি সেভ করুন",
+  "Saved bazar lists": "সেভ করা বাজার লিস্ট",
+  "Search managers": "ম্যানেজার খুঁজুন",
+  "Search my products": "আমার পণ্য খুঁজুন",
+  "Search orders": "অর্ডার খুঁজুন",
+  "Search your products…": "আপনার পণ্য খুঁজুন…",
+  "See everything from this store →": "এই স্টোরের সবকিছু দেখুন →",
+  "Selling now": "এখন বিক্রি হচ্ছে",
+  "Set a new password": "নতুন পাসওয়ার্ড সেট করুন",
+  "Shop pages": "দোকানের পৃষ্ঠা",
+  "Shoppable recipes": "শপিং রেসিপি",
+  "Shopping data": "কেনাকাটার তথ্য",
+  "Sign in as a customer": "কাস্টমার হিসেবে সাইন ইন করুন",
+  "Slug": "স্লাগ",
+  "Something slipped at the bazar": "বাজারে কিছু একটা গোলমাল হয়েছে",
+  "Sort order": "সাজানোর ক্রম",
+  "Serves": "পরিবেশন",
+  "Start with one of these, or ask your own question:": "এগুলোর একটি দিয়ে শুরু করুন, বা নিজের প্রশ্ন করুন:",
+  "Starts at": "শুরু সময়",
+  "Status": "স্ট্যাটাস",
+  "Stock": "স্টক",
+  "Stock health": "স্টকের অবস্থা",
+  "Stock quantity": "স্টকের পরিমাণ",
+  "Store Manager": "স্টোর ম্যানেজার",
+  "Store managers": "স্টোর ম্যানেজার",
+  "Store name": "স্টোরের নাম",
+  "Store:": "স্টোর:",
+  "Tags": "ট্যাগ",
+  "Tap the heart on any product and it will wait for you here.": "যেকোনো পণ্যে হার্ট আইকনে চাপুন, সেটি এখানে আপনার জন্য অপেক্ষা করবে।",
+  "Technical data": "প্রযুক্তিগত তথ্য",
+  "The assistant is not configured on the server yet.": "সার্ভারে সহায়ক এখনো কনফিগার করা হয়নি।",
+  "The assistant service could not be reached.": "সহায়ক সার্ভিসে পৌঁছানো যায়নি।",
+  "The page you asked for is not on this shelf.": "আপনি যে পৃষ্ঠা খুঁজছেন তা এই তাকে নেই।",
+  "The same window is used for every store in your basket. Full windows are hidden.": "আপনার ঝুড়ির সব স্টোরের জন্য একই সময়সীমা ব্যবহার হয়। পূর্ণ সময়সীমা লুকানো থাকে।",
+  "The store directory is not loading right now.": "স্টোর তালিকা এখন লোড হচ্ছে না।",
+  "This aisle is empty": "এই তাকটি খালি",
+  "This section could not load.": "এই অংশটি লোড হয়নি।",
+  "Three neighbourhood stores, one basket": "তিনটি এলাকার স্টোর, এক ঝুড়ি",
+  "To build your basket, place orders and deliver them through the store you ordered from.": "আপনার ঝুড়ি তৈরি, অর্ডার ও ডেলিভারি যে স্টোর থেকে অর্ডার করেছেন সেটির মাধ্যমে।",
+  "To create and secure your account, and show the right dashboard for your role.": "আপনার অ্যাকাউন্ট তৈরি ও সুরক্ষিত রাখা, এবং আপনার ভূমিকা অনুযায়ী সঠিক ড্যাশবোর্ড দেখানো।",
+  "To record payment status for your orders and show your order history.": "আপনার অর্ডারের পেমেন্ট স্ট্যাটাস সংরক্ষণ ও অর্ডার ইতিহাস দেখানো।",
+  "Total customers": "মোট কাস্টমার",
+  "Total orders": "মোট অর্ডার",
+  "Total products": "মোট পণ্য",
+  "Total revenue": "মোট আয়",
+  "Total sales": "মোট বিক্রি",
+  "Total spent": "মোট খরচ",
+  "Total usage limit": "মোট ব্যবহারের সীমা",
+  "Transaction": "লেনদেন",
+  "Transaction pages": "লেনদেনের পৃষ্ঠা",
+  "Try again in a moment.": "একটু পরে আবার চেষ্টা করুন।",
+  "Type": "ধরন",
+  "Unassigned": "বরাদ্দ নেই",
+  "Unit": "একক",
+  "View basket": "ঝুড়ি দেখুন",
+  "View order": "অর্ডার দেখুন",
+  "View →": "দেখুন →",
+  "Visit storefront →": "স্টোরফ্রন্ট দেখুন →",
+  "We could not confirm the payment just now. Your order stays saved either way.": "এই মুহূর্তে পেমেন্ট নিশ্চিত করা যায়নি। যেভাবেই হোক আপনার অর্ডার সংরক্ষিত থাকবে।",
+  "We couldn't load that page": "আমরা সেই পৃষ্ঠাটি লোড করতে পারিনি",
+  "We do not sell your personal data.": "আমরা আপনার ব্যক্তিগত তথ্য বিক্রি করি না।",
+  "What we collect": "আমরা কী সংগ্রহ করি",
+  "Who we share it with": "কার সাথে শেয়ার করি",
+  "Why we use it": "কেন ব্যবহার করি",
+  "Your account": "আপনার অ্যাকাউন্ট",
+  "Your basket is empty and the": "আপনার ঝুড়ি খালি এবং",
+  "store has been notified. Keep this order number for reference.": "স্টোরকে জানানো হয়েছে। রেফারেন্সের জন্য এই অর্ডার নম্বরটি রাখুন।",
+  "Your first basket is one click away.": "আপনার প্রথম ঝুড়ি এক ক্লিক দূরে।",
+  "Your grocery question": "আপনার মুদি সংক্রান্ত প্রশ্ন",
+  "Your history": "আপনার ইতিহাস",
+  "Your orders by outcome": "ফলাফল অনুযায়ী আপনার অর্ডার",
+  "Your profile": "আপনার প্রোফাইল",
+  "Your purchase": "আপনার ক্রয়",
+  "Your rating": "আপনার রেটিং",
+  "Your shopping so far": "এ পর্যন্ত আপনার কেনাকাটা",
+  "Your store at a glance": "এক নজরে আপনার স্টোর",
+  "Your wishlist": "আপনার উইশলিস্ট",
+  "Your wishlist is empty": "আপনার উইশলিস্ট খালি",
+  "browse every product": "সব পণ্য দেখুন",
+  "e.g. What do I need for a week of breakfasts for two?": "যেমন: দুই জনের এক সপ্তাহের নাস্তার জন্য কী কী লাগবে?",
+  "in the shop.": "দোকানে।",
+  "kg, pc, 500g…": "কেজি, পিস, ৫০০গ্রাম…",
+  "or": "অথবা",
+  "or with email": "অথবা ইমেইল দিয়ে",
+  "unlimited": "সীমাহীন",
+  "who bought this to leave a review.": "যিনি এটি কিনেছেন তিনি রিভিউ দিতে পারবেন।",
+  "you ordered from, so it can prepare and deliver your groceries.": "আপনি যে স্টোর থেকে অর্ডার করেছেন, যাতে সেটি আপনার মুদি প্রস্তুত ও ডেলিভারি করতে পারে।",
+  "optional": "ঐচ্ছিক",
+  "6 · 500g": "৬ · ৫০০গ্রাম",
+  "Confirmed": "নিশ্চিত",
+  "Processing": "প্রক্রিয়াধীন",
+  "Ready for delivery": "ডেলিভারির জন্য প্রস্তুত",
+  "Out for delivery": "ডেলিভারির পথে",
+  "Delivered": "ডেলিভারি হয়েছে",
+  "Paid": "পরিশোধিত",
+  "Unpaid": "অপরিশোধিত",
+  "Failed": "ব্যর্থ",
+  "Refunded": "ফেরত দেওয়া হয়েছে",
+  "Easy": "সহজ",
+  "Medium": "মাঝারি",
+  "Hard": "কঠিন",
+  "No longer available": "আর পাওয়া যাচ্ছে না",
+  "Six bazaar-style recipes from our catalogue — scale the servings and add every ingredient to your basket in one tap.": "আমাদের ক্যাটালগ থেকে ছয়টি বাজারের ধরনের রেসিপি — পরিবেশন বাড়ান-কমান এবং এক ট্যাপে সব উপাদান ঝুড়িতে যোগ করুন।",
+  "Chicken Biryani": "চিকেন বিরিয়ানি",
+  "Fragrant chicken layered over saffron basmati rice with onion, garlic and ginger.": "জাফরান বাসমতি চালের ওপর পেঁয়াজ, রসুন ও আদাসহ সুগন্ধি মুরগির স্তর।",
+  "Fry the chicken with onion, garlic and ginger until browned.": "পেঁয়াজ, রসুন ও আদার সাথে মুরগি সোনালি হওয়া পর্যন্ত ভাজুন।",
+  "Parboil the rice with salt; layer with the chicken and steam 20 minutes.": "লবণ দিয়ে চাল আধা সিদ্ধ করুন; মুরগির সাথে স্তর করে ২০ মিনিট ভাপ দিন।",
+  "Garnish with the remaining green chilies and serve.": "বাকি কাঁচা মরিচ দিয়ে সাজিয়ে পরিবেশন করুন।",
+  "Mutton Curry": "মাটন কারি",
+  "Slow-cooked mutton with onion, garlic and ginger, served with rice.": "পেঁয়াজ, রসুন ও আদাসহ ধীরে রান্না করা খাসির মাংস, ভাতের সাথে পরিবেশন।",
+  "Brown the mutton, then soften the onion, garlic and ginger.": "খাসির মাংস সোনালি করুন, তারপর পেঁয়াজ, রসুন ও আদা নরম করুন।",
+  "Simmer with spices until the meat is tender.": "মসলা দিয়ে মাংস নরম হওয়া পর্যন্ত ফুটিয়ে নিন।",
+  "Serve with rice.": "ভাতের সাথে পরিবেশন করুন।",
+  "Hilsha & Rice": "ইলিশ ও ভাত",
+  "Padma hilsha fish steamed with rice, onion and green chilies.": "পদ্মার ইলিশ মাছ ভাত, পেঁয়াজ ও কাঁচা মরিচের সাথে ভাপে রান্না।",
+  "Layer the fish with rice and onion in a pot; steam until done.": "হাঁড়িতে মাছ, চাল ও পেঁয়াজের স্তর দিন; সিদ্ধ হওয়া পর্যন্ত ভাপ দিন।",
+  "Rest 5 minutes, then serve hot.": "৫ মিনিট রেখে গরম পরিবেশন করুন।",
+  "Lentil Soup with Bread": "রুটিসহ ডালের স্যুপ",
+  "Yellow lentil soup with onion and green chilies, with bread on the side.": "পেঁয়াজ ও কাঁচা মরিচসহ হলুদ ডালের স্যুপ, সাথে রুটি।",
+  "Simmer the lentils with onion until soft.": "পেঁয়াজ দিয়ে ডাল নরম হওয়া পর্যন্ত ফুটান।",
+  "Season with green chilies and serve with bread.": "কাঁচা মরিচ দিয়ে স্বাদ বাড়িয়ে রুটির সাথে পরিবেশন করুন।",
+  "Vegetable Rice Bowl": "সবজি ভাতের বাটি",
+  "Seasonal vegetables over rice — quick, light and full of flavour.": "ভাতের ওপর মৌসুমি সবজি — দ্রুত, হালকা ও স্বাদে ভরপুর।",
+  "Cook the rice; steam or stir-fry the vegetables.": "ভাত রান্না করুন; সবজি ভাপ দিন বা ভেজে নিন।",
+  "Combine and season with a pinch of salt.": "একসাথে মিশিয়ে এক চিমটি লবণ দিন।",
+  "Beef Curry": "বিফ কারি",
+  "Tender beef with onion, garlic and ginger, with rice.": "পেঁয়াজ, রসুন ও আদাসহ নরম গরুর মাংস, ভাতের সাথে।",
+  "Brown the beef, then soften the onion, garlic and ginger.": "গরুর মাংস সোনালি করুন, তারপর পেঁয়াজ, রসুন ও আদা নরম করুন।",
+  "Simmer until the beef is tender.": "মাংস নরম হওয়া পর্যন্ত ফুটিয়ে নিন।",
+
+  // categories, stores and areas
+  "Fresh Vegetables": "তাজা সবজি",
+  "Fruits": "ফল",
+  "Fresh Fish": "তাজা মাছ",
+  "Meat & Poultry": "মাংস ও মুরগি",
+  "Dairy & Eggs": "দুধ ও ডিম",
+  "Pantry Staples": "রান্নাঘরের নিত্যপণ্য",
+  "Spices & Masala": "মসলা ও মশলা",
+  "Bakery": "বেকারি",
+  "Snacks & Beverages": "নাশতা ও পানীয়",
+  "Frozen": "ফ্রোজেন",
+  "GreenBasket Fresh Point": "গ্রিনবাস্কেট ফ্রেশ পয়েন্ট",
+  "Daily Needs Store": "ডেইলি নিডস স্টোর",
+  "Dhaka Grocery Hub": "ঢাকা গ্রোসারি হাব",
+  "Dhaka": "ঢাকা",
+  "House 12, Road 5, Dhanmondi, Dhaka 1205": "বাড়ি ১২, রোড ৫, ধানমন্ডি, ঢাকা ১২০৫",
+  "Sector 7, Uttara, Dhaka 1230": "সেক্টর ৭, উত্তরা, ঢাকা ১২৩০",
+  "Mirpur 10 Roundabout, Dhaka 1216": "মিরপুর ১০ গোলচত্বর, ঢাকা ১২১৬",
+
+  // remaining UI + privacy page
+  "Filters & sort": "ফিল্টার ও সাজান",
+  "← Prev": "← পূর্ববর্তী",
+  "About": "প্রায়",
+  "minutes ·": "মিনিট ·",
+  "Continue with Google": "গুগল দিয়ে চালিয়ে যান",
+  "Your password": "আপনার পাসওয়ার্ড",
+  "How GreenBasket works": "গ্রিনবাস্কেট কীভাবে কাজ করে",
+  "Sign in to use the grocery assistant": "মুদি সহায়ক ব্যবহার করতে সাইন ইন করুন",
+  "Save to wishlist": "উইশলিস্টে সেভ করুন",
+  "Switch to morning bazar": "সকালের বাজারে যান",
+  "Switch to night bazar": "রাতের বাজারে যান",
+  "Switch to Bangla": "বাংলায় দেখুন",
+  "Switch to English": "ইংরেজিতে দেখুন",
+  "View in English": "ইংরেজিতে দেখুন",
+  "Notifications alt+T": "বিজ্ঞপ্তি",
+  "Delivery ৳": "ডেলিভারি ৳",
+  "The": "যে",
+  "store": "স্টোর",
+  ", our payment gateway, to process online payments.": ", আমাদের পেমেন্ট গেটওয়ে, অনলাইন পেমেন্ট প্রসেস করতে।",
+  ", when you choose Google sign-in (governed by Google's own privacy policy).": ", যখন আপনি গুগল সাইন-ইন বেছে নেন (গুগলের নিজস্ব গোপনীয়তা নীতি অনুযায়ী)।",
+  "Account details you give at registration or sign-in: name, email address, password (stored only as a secure hash), optional photo URL, phone number and delivery address. Google sign-in shares your name, email and profile picture with us.": "নিবন্ধন বা সাইন-ইনের সময় আপনি দেওয়া অ্যাকাউন্টের তথ্য: নাম, ইমেইল ঠিকানা, পাসওয়ার্ড (শুধু নিরাপদ হ্যাশ হিসেবে সংরক্ষিত), ঐচ্ছিক ছবির লিংক, ফোন নম্বর ও ডেলিভারি ঠিকানা। গুগল সাইন-ইনে আপনার নাম, ইমেইল ও প্রোফাইল ছবি আমাদের সাথে শেয়ার হয়।",
+  ": your cart, orders, delivery details and payment status.": ": আপনার কার্ট, অর্ডার, ডেলিভারির তথ্য ও পেমেন্ট স্ট্যাটাস।",
+  ": the cookies needed to keep you signed in.": ": আপনাকে সাইন ইন রাখতে প্রয়োজনীয় কুকিজ।",
+  "You can pay cash on delivery or online through SSLCommerz. Card and mobile banking details are entered on the payment gateway's secure pages — GreenBasket never receives or stores your card number.": "আপনি ক্যাশ অন ডেলিভারি বা এসএসএলকমার্সের মাধ্যমে অনলাইনে পেমেন্ট করতে পারেন। কার্ড ও মোবাইল ব্যাংকিংয়ের তথ্য পেমেন্ট গেটওয়ের নিরাপদ পৃষ্ঠায় দেওয়া হয় — গ্রিনবাস্কেট কখনো আপনার কার্ড নম্বর পায় না বা সংরক্ষণ করে না।",
+  "Order records are kept for the store's accounting while the marketplace runs. You can update your profile details at any time from your dashboard. To ask for a copy or deletion of your account data, email us.": "মার্কেটপ্লেস চালু থাকাকালীন স্টোরের হিসাবরক্ষণের জন্য অর্ডারের রেকর্ড রাখা হয়। আপনি যেকোনো সময় ড্যাশবোর্ড থেকে প্রোফাইলের তথ্য হালনাগাদ করতে পারেন। আপনার অ্যাকাউন্টের তথ্যের কপি বা মুছে ফেলার অনুরোধ জানাতে আমাদের ইমেইল করুন।",
+  "Questions about this policy or your data:": "এই নীতিমালা বা আপনার তথ্য সম্পর্কে প্রশ্ন থাকলে:",
+  "you give at registration or sign-in: name, email address, password (stored only as a secure hash), optional photo URL, phone number and delivery address. Google sign-in shares your name, email and profile picture with us.": "নিবন্ধন বা সাইন-ইনের সময় আপনি দেওয়া তথ্য: নাম, ইমেইল ঠিকানা, পাসওয়ার্ড (শুধু নিরাপদ হ্যাশ হিসেবে সংরক্ষিত), ঐচ্ছিক ছবির লিংক, ফোন নম্বর ও ডেলিভারি ঠিকানা। গুগল সাইন-ইনে আপনার নাম, ইমেইল ও প্রোফাইল ছবি আমাদের সাথে শেয়ার হয়।",
 };
 
 const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
@@ -389,7 +738,35 @@ export function bnNum(value: string | number): string {
   return String(value).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
 }
 
-/** Patterns that include numbers (stock counts, page counts, item counts). */
+const UNIT_MAP: Record<string, string> = {
+  kg: "কেজি", g: "গ্রাম", gm: "গ্রাম", gram: "গ্রাম", grams: "গ্রাম",
+  ml: "মিলি", l: "লিটার", litre: "লিটার", liter: "লিটার",
+  pcs: "পিস", pc: "পিস", piece: "পিস", pieces: "পিস", dozen: "ডজন",
+  pack: "প্যাক", cup: "কাপ", cups: "কাপ", box: "বক্স",
+  bottle: "বোতল", bottles: "বোতল", bunch: "আঁটি", loaf: "রুটি", loaves: "রুটি",
+  clove: "কোয়া", cloves: "কোয়া", inch: "ইঞ্চি",
+};
+
+function translateUnit(segment: string): string | null {
+  const trimmed = segment.trim();
+  const lower = trimmed.toLowerCase();
+  if (UNIT_MAP[lower]) return UNIT_MAP[lower];
+  if (!/[a-zA-Z]/.test(trimmed)) return null;
+  let mappedUnit = false;
+  let out = trimmed.replace(/\b([a-zA-Z]+)\b/g, (word) => {
+    const mapped = UNIT_MAP[word.toLowerCase()];
+    if (mapped) {
+      mappedUnit = true;
+      return mapped;
+    }
+    return word;
+  });
+  if (!mappedUnit) return null;
+  out = out.replace(/(\d+(?:\.\d+)?)/g, (m) => bnNum(m));
+  return out;
+}
+
+/** Patterns that include numbers (stock counts, page counts, item counts, units). */
 function translatePattern(trimmed: string): string | null {
   let m = /^Only (\d+) left( in stock)?$/.exec(trimmed);
   if (m) return `মাত্র ${bnNum(m[1])}টি${m[2] ? " স্টকে বাকি" : " বাকি"}`;
@@ -399,6 +776,8 @@ function translatePattern(trimmed: string): string | null {
   if (m) return `${bnNum(m[1])}টি পণ্য, আমাদের স্টোরগুলোতে`;
   m = /^page (\d+) of (\d+)$/.exec(trimmed);
   if (m) return `পৃষ্ঠা ${bnNum(m[1])} / ${bnNum(m[2])}`;
+  m = /^· page (\d+) of (\d+)$/.exec(trimmed);
+  if (m) return `· পৃষ্ঠা ${bnNum(m[1])} / ${bnNum(m[2])}`;
   m = /^(\d+) items? from (\d+) stores?$/.exec(trimmed);
   if (m) return `${bnNum(m[1])}টি পণ্য, ${bnNum(m[2])}টি স্টোর থেকে`;
   m = /^(\d+) items? in your cart now\.$/.exec(trimmed);
@@ -406,17 +785,69 @@ function translatePattern(trimmed: string): string | null {
   m = /^Show slide (\d+): (.+)$/.exec(trimmed);
   if (m) return `স্লাইড ${bnNum(m[1])} দেখান: ${BN[m[2]] ?? m[2]}`;
   m = /^Quantity for (.+)$/.exec(trimmed);
-  if (m) return `${m[1]}-এর পরিমাণ`;
+  if (m) return `${BN[m[1]] ?? m[1]}-এর পরিমাণ`;
   m = /^Decrease (.+)$/.exec(trimmed);
-  if (m) return `${m[1]} কমান`;
+  if (m) return `${BN[m[1]] ?? m[1]} কমান`;
   m = /^Increase (.+)$/.exec(trimmed);
-  if (m) return `${m[1]} বাড়ান`;
+  if (m) return `${BN[m[1]] ?? m[1]} বাড়ান`;
   m = /^Rated ([\d.]+) out of 5$/.exec(trimmed);
   if (m) return `৫-এর মধ্যে ${bnNum(m[1])} রেটিং`;
+  m = /^Serves (\d+)$/.exec(trimmed);
+  if (m) return `পরিবেশন ${bnNum(m[1])}`;
+  m = /^About (\d+) minutes · (.+)$/.exec(trimmed);
+  if (m) return `প্রায় ${bnNum(m[1])} মিনিট · ${BN[m[2]] ?? m[2]}`;
+  m = /^×(\d+(?:\.\d+)?)\s*(.+)$/.exec(trimmed);
+  if (m) return `×${bnNum(m[1])} ${lookupSegment(m[2]) ?? m[2]}`;
+  m = /^Your usual quantities from past orders(?: · (\d+) likely due for a restock)?\.$/.exec(trimmed);
+  if (m) return `আগের অর্ডার থেকে আপনার স্বাভাবিক পরিমাণ${m[1] ? ` · ${bnNum(m[1])}টি সম্ভবত আবার দরকার` : ""}।`;
+  m = /^Usually ×(\d+) · bought (\d+)×(?: · due now)?(?: · every ~(\d+) days)?$/.exec(trimmed);
+  if (m) return `সাধারণত ×${bnNum(m[1])} · ${bnNum(m[2])}বার কেনা${trimmed.includes("due now") ? " · এখন দরকার" : ""}${m[3] ? ` · প্রায় প্রতি ${bnNum(m[3])} দিনে` : ""}`;
+  m = /^· due now$/.exec(trimmed);
+  if (m) return "· এখন দরকার";
+  m = /^· every ~(\d+) days$/.exec(trimmed);
+  if (m) return `· প্রায় প্রতি ${bnNum(m[1])} দিনে`;
+  m = /^· (\d+) likely due for a restock$/.exec(trimmed);
+  if (m) return `· ${bnNum(m[1])}টি সম্ভবত আবার দরকার`;
+  m = /^(\d+) items? · saved (.+)$/.exec(trimmed);
+  if (m) return `${bnNum(m[1])}টি পণ্য · সেভ করা ${m[2]}`;
+  m = /^(\d+) items?$/.exec(trimmed);
+  if (m) return `${bnNum(m[1])}টি পণ্য`;
+  m = /^(\d+) stores?$/.exec(trimmed);
+  if (m) return `${bnNum(m[1])}টি স্টোর`;
+  m = /^(\d+) products?$/.exec(trimmed);
+  if (m) return `${bnNum(m[1])}টি পণ্য`;
+  m = /^(.+) — quality checked at (.+), sold per (.+)\.$/.exec(trimmed);
+  if (m) return `${BN[m[1]] ?? m[1]} — ${BN[m[2]] ?? m[2]}-এ মান যাচাই করা, প্রতি ${translateUnit(m[3]) ?? m[3]}-এ বিক্রি।`;
+  m = /^(.+) — everyday groceries sourced fresh daily in (.+), Dhaka\.$/.exec(trimmed);
+  if (m) return `${BN[m[1]] ?? m[1]} — প্রতিদিন তাজা মুদি সামগ্রী, ${BN[m[2]] ?? m[2]}, ঢাকা।`;
+  m = /^· free over ৳([\d০-৯]+)$/.exec(trimmed);
+  if (m) return `· ৳${bnNum(m[1])}-এর বেশি অর্ডারে ফ্রি`;
+  m = /^· ([\d০-৯]+) products$/.exec(trimmed);
+  if (m) return `· ${bnNum(m[1])}টি পণ্য`;
+  m = /^Save (.+) to wishlist$/.exec(trimmed);
+  if (m) return `${BN[m[1]] ?? m[1]} উইশলিস্টে সেভ করুন`;
+  m = /^([\d০-৯]+) items? in cart$/.exec(trimmed);
+  if (m) return `${bnNum(m[1])}টি পণ্য কার্টে`;
   return null;
 }
 
+function lookupSegment(segment: string): string | null {
+  const trimmed = segment.trim();
+  return BN[trimmed] ?? translatePattern(trimmed) ?? translateUnit(trimmed);
+}
+
 export function lookupBn(trimmed: string): string | null {
-  if (BN[trimmed]) return BN[trimmed];
-  return translatePattern(trimmed);
+  const direct = BN[trimmed] ?? translatePattern(trimmed);
+  if (direct) return direct;
+  if (trimmed.includes(" · ")) {
+    const parts = trimmed.split(" · ");
+    let changed = false;
+    const out = parts.map((part) => {
+      const translated = lookupSegment(part);
+      if (translated && translated !== part.trim()) changed = true;
+      return translated ?? part.trim();
+    });
+    if (changed) return out.join(" · ");
+  }
+  return translateUnit(trimmed);
 }

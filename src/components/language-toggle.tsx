@@ -99,7 +99,7 @@ class DomTranslator {
     const trailing = raw.match(/\s*$/)?.[0] ?? "";
     const core = raw.slice(leading.length, raw.length - trailing.length);
     if (!core) return;
-    const translated = lookupBn(core);
+    const translated = lookupBn(core.replace(/\s+/g, " ").trim());
     if (!translated) return;
     this.textOrig.set(node, raw);
     node.nodeValue = leading + translated + trailing;
