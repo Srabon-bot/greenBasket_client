@@ -4,6 +4,8 @@ import { serverGet } from "@/lib/server-request";
 import type { CustomerOverview } from "@/lib/dashboard-types";
 import { ApiError, StatCard } from "@/components/dashboard/DashShell";
 import { StatBars } from "@/components/dashboard/StatBars";
+import { BuyAgainRail } from "@/components/customer/BuyAgainRail";
+import type { BuyAgainItem } from "@/lib/lists-api";
 
 export default async function AccountOverviewPage() {
   await requireRole("customer", "/dashboard/account");
@@ -11,6 +13,8 @@ export default async function AccountOverviewPage() {
 
   if (!overview.ok) return <ApiError message={overview.error} retryHref="/dashboard/account" />;
   const s = overview.data;
+  const buyAgain = await serverGet<{ items: BuyAgainItem[] }>("/customer/buy-again");
+  const buyAgainItems = buyAgain.ok ? buyAgain.data.items : [];
 
   return (
     <div className="dash-stack">
@@ -33,6 +37,8 @@ export default async function AccountOverviewPage() {
           { label: "Cancelled", value: s.cancelledOrders, tone: "bad" },
         ]}
       />
+
+      <BuyAgainRail items={buyAgainItems} />
 
       <section aria-labelledby="cust-recent">
         <div className="section-head">

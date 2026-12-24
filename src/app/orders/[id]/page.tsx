@@ -6,6 +6,7 @@ import { getAuth } from "@/lib/auth";
 import { fetchServerOrder } from "@/lib/server-orders";
 import { CancelOrderButton } from "@/components/dashboard/CancelOrderButton";
 import { PayNowButton } from "@/components/checkout/PayNowButton";
+import { ReorderButton } from "@/components/customer/ReorderButton";
 
 export const metadata: Metadata = { title: "Order" };
 
@@ -55,6 +56,7 @@ export default async function OrderPage({ params }: { params: Params }) {
         <div className="order-head-actions">
           <span className={`chip status-${order.status}`}>{order.status}</span>
           {canPay ? <PayNowButton orderId={order.id} /> : null}
+          {role === "customer" ? <ReorderButton orderId={order.id} /> : null}
           {canCancel ? <CancelOrderButton order={order} /> : null}
         </div>
       </header>

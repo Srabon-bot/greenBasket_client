@@ -6,6 +6,7 @@ const ITEMS = [
   { href: "/dashboard/account", label: "Overview" },
   { href: "/cart", label: "My cart" },
   { href: "/orders", label: "My orders" },
+  { href: "/dashboard/account/lists", label: "My lists" },
   { href: "/assistant", label: "AI assistant" },
   { href: "/dashboard/account/profile", label: "Profile" },
 ];
