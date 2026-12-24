@@ -92,6 +92,19 @@ pattern assets in `public/pattern/`.
       starter prompts, typing state, cited product cards and add-to-cart;
       rate-limited server-side (15/min)
 
+- [x] **English ⇄ Bangla language toggle**: icon-pill button beside the
+      theme toggle switches the whole customer-facing UI between English
+      and Bangla (navbar, hero, shop, product cards, filters, cart,
+      checkout, auth and footer) with a persisted preference — sets
+      `html lang`, `data-lang="bn"` and reactive DOM text
+- [x] **Bangla-optimized typography**: when Bangla is active the body uses
+      a readable 17px/1.68 line box, page headings keep their visual
+      hierarchy with taller Bengali glyph spacing, and the hero headline
+      and lead adjust for script proportions (`Baloo_Da_2` and
+      `Hind_Siliguri` Bengali subsets are already loaded)
+- [x] Theme toggle is icon-only (moon/sun), matching the pill shape and
+      38px height of the language and cart controls
+
 Demo accounts (roles are DB rows; the API re-checks them on every request):
 `verify-admin@greenbasket.app` (submission admin, display name “GreenBasket
 Admin”), `admin@greenbasket.app` (owner admin), `manager@greenbasket.app`

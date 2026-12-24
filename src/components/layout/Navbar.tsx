@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Heart, Home, LayoutDashboard, Menu, Search, ShoppingBasket, ShoppingBag, Store } from "lucide-react";
 import { signOut, useSession } from "@/lib/auth-client";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LanguageToggle } from "@/components/language-toggle";
 import { CartCount } from "@/components/cart/CartCount";
 
 /**
@@ -119,6 +120,7 @@ export function Navbar() {
 
         <div className="top-actions">
           <ThemeToggle />
+          <LanguageToggle />
           <Link className="icon-btn" href="/cart" aria-label="Cart">
             <ShoppingBasket size={18} aria-hidden />
             <span className="cart-label">Cart</span> <CartCount />

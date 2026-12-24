@@ -34,7 +34,6 @@ export function ThemeToggle() {
       aria-label={theme === "light" ? "Switch to night bazar" : "Switch to morning bazar"}
     >
       {theme === "light" ? <Moon size={16} aria-hidden /> : <Sun size={16} aria-hidden />}
-      <span>{theme === "light" ? "Night bazar" : "Morning bazar"}</span>
     </button>
   );
 }

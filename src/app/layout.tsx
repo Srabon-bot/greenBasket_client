@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.getItem('gb-bazar-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}",
+              "try{if(localStorage.getItem('gb-bazar-theme')==='light')document.documentElement.dataset.theme='light';if(localStorage.getItem('gb-lang')==='bn'){document.documentElement.dataset.lang='bn';document.documentElement.lang='bn'}}catch(e){}",
           }}
         />
         <Providers>
