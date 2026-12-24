@@ -95,8 +95,9 @@ pattern assets in `public/pattern/`.
 - [x] **English ⇄ Bangla language toggle**: icon-pill button beside the
       theme toggle switches the whole customer-facing UI between English
       and Bangla (navbar, hero, shop, product cards, filters, cart,
-      checkout, auth and footer) with a persisted preference — sets
-      `html lang`, `data-lang="bn"` and reactive DOM text
+      checkout, auth, footer and all 138 catalogue product names) with a
+      persisted preference — sets `html lang`, `data-lang="bn"` and
+      reactive DOM text
 - [x] **Bangla-optimized typography**: when Bangla is active the body uses
       a readable 17px/1.68 line box, page headings keep their visual
       hierarchy with taller Bengali glyph spacing, and the hero headline
