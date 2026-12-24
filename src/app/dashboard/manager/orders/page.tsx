@@ -4,6 +4,7 @@ import { serverGet } from "@/lib/server-request";
 import type { OrderList } from "@/lib/order-types";
 import { ApiError } from "@/components/dashboard/DashShell";
 import { OrderStatusControl } from "@/components/dashboard/OrderStatusControl";
+import { formatSlotShort } from "@/lib/slot-format";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -58,7 +59,10 @@ export default async function ManagerOrdersPage({ searchParams }: { searchParams
                       {order.customerName ?? "Customer"}
                       {order.delivery?.phone ? <span className="muted block small">{order.delivery.phone}</span> : null}
                     </td>
-                    <td data-label="Date">{new Date(order.createdAt).toLocaleDateString("en-GB")}</td>
+                    <td data-label="Date">
+                      {new Date(order.createdAt).toLocaleDateString("en-GB")}
+                      {order.deliverySlotStart ? ` · Slot ${formatSlotShort(order.deliverySlotStart)}` : ""}
+                    </td>
                     <td data-label="Total">৳{order.total}</td>
                     <td data-label="Payment"><span className={`chip pay-${order.paymentStatus}`}>{order.paymentStatus}</span></td>
                     <td data-label="Status"><span className={`chip status-${order.status}`}>{order.status.replaceAll("_", " ")}</span></td>

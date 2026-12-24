@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { initiatePayment, placeOrder } from "@/lib/order-api";
 import type { CartView } from "@/lib/cart-types";
+import type { CommonSlot } from "@/lib/slots-api";
+import { commonSlots, fetchSlotAvailability } from "@/lib/slots-api";
 import { Collapsible } from "@/components/mobile/Collapsible";
 
 export function CheckoutForm({ cart }: { cart: CartView }) {
@@ -12,6 +14,33 @@ export function CheckoutForm({ cart }: { cart: CartView }) {
   const [busy, setBusy] = useState(false);
   const [payment, setPayment] = useState<"cod" | "sslcommerz">("cod");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [slotChoice, setSlotChoice] = useState("");
+  const [slotOptions, setSlotOptions] = useState<CommonSlot[]>([]);
+  const [slotNotice, setSlotNotice] = useState<string | null>(null);
+
+  // Delivery slot picker: windows every store in the basket can still take.
+  useEffect(() => {
+    let cancelled = false;
+    const storeIds = [...new Set(cart.groups.map((g) => g.storeId))];
+    if (storeIds.length === 0) {
+      setSlotOptions([]);
+      setSlotNotice(null);
+      return;
+    }
+    setSlotNotice("Checking delivery slots…");
+    fetchSlotAvailability(storeIds)
+      .then((stores) => {
+        if (cancelled) return;
+        setSlotOptions(commonSlots(stores));
+        setSlotNotice(null);
+      })
+      .catch(() => {
+        if (!cancelled) setSlotNotice("Delivery slots could not be loaded.");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [cart]);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -34,7 +63,9 @@ export function CheckoutForm({ cart }: { cart: CartView }) {
 
     setBusy(true);
     try {
-      const result = await placeOrder({ delivery, couponCode, paymentMethod: payment, notes });
+      const input: Parameters<typeof placeOrder>[0] = { delivery, couponCode, paymentMethod: payment, notes };
+      if (slotChoice) input.deliverySlotStart = slotChoice;
+      const result = await placeOrder(input);
       const order = result.orders[0];
       toast.success(result.duplicated ? "This order was already placed" : "Order placed", {
         description: order ? `Order ${order.orderNumber}` : undefined,
@@ -89,6 +120,23 @@ export function CheckoutForm({ cart }: { cart: CartView }) {
           <label htmlFor="co-notes">Notes (optional)</label>
           <textarea id="co-notes" name="notes" rows={2} maxLength={300} placeholder="Delivery instructions, landmark…" />
         </div>
+      </section>
+
+      <section className="panel" aria-labelledby="checkout-slot">
+        <h2 id="checkout-slot">Delivery slot</h2>
+        <div className="field">
+          <label htmlFor="co-slot">Delivery window (optional)</label>
+          <select id="co-slot" value={slotChoice} onChange={(event) => setSlotChoice(event.target.value)}>
+            <option value="">Automatic — earliest window for every store</option>
+            {slotOptions.map((slot) => (
+              <option key={slot.start} value={slot.start}>{slot.label}</option>
+            ))}
+          </select>
+        </div>
+        {slotNotice ? <p className="muted" style={{ margin: 0 }}>{slotNotice}</p> : null}
+        <p className="muted" style={{ margin: 0, fontSize: 13 }}>
+          The same window is used for every store in your basket. Full windows are hidden.
+        </p>
       </section>
 
       <section className="panel" aria-labelledby="checkout-payment">

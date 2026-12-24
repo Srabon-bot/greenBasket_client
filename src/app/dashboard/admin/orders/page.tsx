@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatSlotShort } from "@/lib/slot-format";
 import { requireRole } from "@/lib/roles";
 import { serverGet } from "@/lib/server-request";
 import type { OrderList } from "@/lib/order-types";
@@ -52,7 +53,10 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                     <td data-label="Order"><Link href={`/orders/${order.id}`}>{order.orderNumber}</Link></td>
                     <td data-label="Store">{order.storeName ?? "—"}</td>
                     <td data-label="Customer">{order.customerName ?? "Customer"}</td>
-                    <td data-label="Date">{new Date(order.createdAt).toLocaleDateString("en-GB")}</td>
+                    <td data-label="Date">
+                      {new Date(order.createdAt).toLocaleDateString("en-GB")}
+                      {order.deliverySlotStart ? ` · Slot ${formatSlotShort(order.deliverySlotStart)}` : ""}
+                    </td>
                     <td data-label="Total">৳{order.total}</td>
                     <td data-label="Payment"><span className={`chip pay-${order.paymentStatus}`}>{order.paymentStatus}</span></td>
                     <td data-label="Status"><span className={`chip status-${order.status}`}>{order.status.replaceAll("_", " ")}</span></td>

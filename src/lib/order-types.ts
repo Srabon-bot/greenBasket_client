@@ -38,6 +38,9 @@ export type Order = {
   status: string;
   tranId: string | null;
   paidAt: string | null;
+  deliverySlotStart: string | null;
+  deliverySlotEnd: string | null;
+  slotReleased: boolean;
   createdAt: string;
   updatedAt: string;
 };
@@ -67,6 +70,7 @@ export type PlaceOrderInput = {
   couponCode?: string;
   paymentMethod?: "cod" | "sslcommerz";
   notes?: string;
+  deliverySlotStart?: string;
 };
 
 export type PlaceOrderResult = {

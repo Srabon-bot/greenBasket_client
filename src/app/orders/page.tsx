@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getAuth } from "@/lib/auth";
 import { fetchServerOrders } from "@/lib/server-orders";
+import { formatSlotShort } from "@/lib/slot-format";
 
 export const metadata: Metadata = { title: "Your orders" };
 
@@ -70,6 +71,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Searc
                   <p className="muted order-meta">
                     {order.storeName ?? "GreenBasket"} · {order.lines.length} item
                     {order.lines.length === 1 ? "" : "s"} · {dateFmt.format(new Date(order.createdAt))}
+                    {order.deliverySlotStart ? ` · Slot ${formatSlotShort(order.deliverySlotStart)}` : ""}
                   </p>
                   <div className="order-chips">
                     <span className={`chip status-${order.status}`}>{order.status}</span>

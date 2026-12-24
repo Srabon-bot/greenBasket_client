@@ -7,6 +7,7 @@ import { fetchServerOrder } from "@/lib/server-orders";
 import { CancelOrderButton } from "@/components/dashboard/CancelOrderButton";
 import { PayNowButton } from "@/components/checkout/PayNowButton";
 import { ReorderButton } from "@/components/customer/ReorderButton";
+import { formatSlotWindow } from "@/lib/slot-format";
 
 export const metadata: Metadata = { title: "Order" };
 
@@ -113,6 +114,11 @@ export default async function OrderPage({ params }: { params: Params }) {
             ) : (
               <p className="muted" style={{ margin: 0 }}>No delivery details on this order.</p>
             )}
+            {order.deliverySlotStart ? (
+              <p className="muted" style={{ margin: "6px 0 0", fontSize: 14 }}>
+                Delivery window: {formatSlotWindow(order.deliverySlotStart, order.deliverySlotEnd)}
+              </p>
+            ) : null}
           </section>
 
           <section className="panel" aria-labelledby="order-payment">

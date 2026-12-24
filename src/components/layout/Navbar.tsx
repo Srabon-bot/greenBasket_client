@@ -74,6 +74,7 @@ export function Navbar() {
           <Link href="/">Home</Link>
           <Link href="/shop">Shop</Link>
           <Link href="/stores">Stores</Link>
+          <Link href="/recipes">Recipes</Link>
           {user ? (
             <>
               <Link href="/dashboard">Dashboard</Link>
@@ -98,6 +99,7 @@ export function Navbar() {
             <Link href="/">Home</Link>
             <Link href="/shop">Shop</Link>
             <Link href="/stores">Stores</Link>
+            <Link href="/recipes">Recipes</Link>
             {user ? (
               <>
                 <Link href="/wishlist">Wishlist</Link>
